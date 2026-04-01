@@ -1,0 +1,1134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>设计模式 - JavaScript高级学习</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        margin: 20px;
+        background-color: #f5f5f5;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background-color: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        color: #333;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      h2 {
+        color: #555;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+        margin-top: 30px;
+        margin-bottom: 20px;
+      }
+      h3 {
+        color: #666;
+        margin-top: 15px;
+        margin-bottom: 10px;
+      }
+      p {
+        margin: 10px 0;
+      }
+      .example {
+        background-color: #f9f9f9;
+        padding: 15px;
+        border-radius: 5px;
+        margin: 10px 0;
+        border-left: 4px solid #3498db;
+      }
+      code {
+        font-family: 'Courier New', Courier, monospace;
+        background-color: #f4f4f4;
+        padding: 2px 5px;
+        border-radius: 3px;
+      }
+      pre {
+        background-color: #f4f4f4;
+        padding: 10px;
+        border-radius: 5px;
+        overflow-x: auto;
+      }
+      .button {
+        background-color: #3498db;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin: 5px;
+      }
+      .button:hover {
+        background-color: #2980b9;
+      }
+      .result {
+        background-color: #e8f4f8;
+        padding: 10px;
+        border-radius: 5px;
+        margin: 10px 0;
+        border: 1px solid #b3d9e6;
+      }
+      ul {
+        margin-left: 20px;
+      }
+      li {
+        margin: 5px 0;
+      }
+      .nav {
+        background-color: #333;
+        color: white;
+        padding: 10px;
+        border-radius: 5px;
+        margin: 10px 0;
+      }
+      .nav a {
+        color: white;
+        text-decoration: none;
+        margin: 0 10px;
+        padding: 5px 10px;
+        border-radius: 3px;
+        transition: background-color 0.3s;
+      }
+      .nav a:hover {
+        background-color: #555;
+      }
+      footer {
+        text-align: center;
+        margin-top: 20px;
+        padding: 10px;
+        background-color: #f2f2f2;
+        border-radius: 5px;
+      }
+      .code-block {
+        position: relative;
+        margin: 10px 0;
+      }
+      .copy-btn {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        padding: 3px 8px;
+        font-size: 12px;
+        background-color: #ddd;
+        border: none;
+        border-radius: 3px;
+        cursor: pointer;
+      }
+      .copy-btn:hover {
+        background-color: #ccc;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- 头部 -->
+      <header>
+        <h1>JavaScript高级学习</h1>
+        <p>
+          本页面展示了JavaScript的ES6+特性、异步编程、闭包与作用域、原型链与继承、设计模式、函数式编程、错误处理、模块化等高级知识点
+        </p>
+      </header>
+
+      <!-- 导航 -->
+      <nav class="nav">
+        <a href="index.html">首页</a>
+        <a href="es6.html">ES6+特性</a>
+        <a href="async.html">异步编程</a>
+        <a href="closure.html">闭包与作用域</a>
+        <a href="prototype.html">原型链与继承</a>
+        <a href="class.html">Class类</a>
+        <a href="design-patterns.html">设计模式</a>
+        <a href="functional.html">函数式编程</a>
+        <a href="error-handling.html">错误处理</a>
+        <a href="modular.html">模块化</a>
+      </nav>
+
+      <!-- 主要内容 -->
+      <main>
+        <!-- 设计模式 -->
+        <section id="design-patterns">
+          <h2>5. 设计模式</h2>
+
+          <div class="example">
+            <h3>设计模式概述</h3>
+            <p>
+              设计模式是在软件设计中反复出现的问题的解决方案，是经过验证的最佳实践。在JavaScript中，设计模式可以帮助我们编写更可维护、可扩展的代码。
+            </p>
+            <p><strong>常见的设计模式分类：</strong></p>
+            <ul>
+              <li>创建型模式：处理对象的创建过程</li>
+              <li>结构型模式：处理对象之间的组合</li>
+              <li>行为型模式：处理对象之间的通信</li>
+            </ul>
+          </div>
+
+          <div class="example">
+            <h3>创建型模式</h3>
+
+            <h4>1. 单例模式</h4>
+            <p>
+              <strong>用途：</strong>
+              >确保一个类只有一个实例，并提供一个全局访问点。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>全局状态管理（如Vuex、Redux）</li>
+              <li>配置对象</li>
+              <li>工具类</li>
+              <li>数据库连接池</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 单例模式 - 闭包实现
+const Singleton = (function() {
+    let instance;
+    
+    function createInstance() {
+        return {
+            name: "单例实例",
+            method: function() {
+                return "单例方法";
+            },
+            // 可以添加更多属性和方法
+            data: {}
+        };
+    }
+    
+    return {
+        getInstance: function() {
+            if (!instance) {
+                instance = createInstance();
+            }
+            return instance;
+        }
+    };
+})();
+
+// 单例模式 - Class实现
+class SingletonClass {
+    constructor() {
+        if (!SingletonClass.instance) {
+            this.name = "单例实例";
+            this.data = {};
+            SingletonClass.instance = this;
+        }
+        return SingletonClass.instance;
+    }
+    
+    method() {
+        return "单例方法";
+    }
+}
+
+// 测试
+const singleton1 = Singleton.getInstance();
+const singleton2 = Singleton.getInstance();
+console.log(singleton1 === singleton2); // true
+
+const singletonClass1 = new SingletonClass();
+const singletonClass2 = new SingletonClass();
+console.log(singletonClass1 === singletonClass2); // true</code></pre>
+            </div>
+
+            <h4>2. 工厂模式</h4>
+            <p>
+              <strong>用途：</strong>
+              >创建对象时不暴露创建逻辑，而是通过一个共同的接口来指向新创建的对象。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>根据不同条件创建不同类型的对象</li>
+              <li>简化对象创建过程</li>
+              <li>解耦对象创建和使用</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 简单工厂模式
+function createPerson(type) {
+    switch(type) {
+        case 'student':
+            return {
+                type: 'student',
+                study: function() {
+                    return "学习";
+                }
+            };
+        case 'teacher':
+            return {
+                type: 'teacher',
+                teach: function() {
+                    return "教学";
+                }
+            };
+        default:
+            return {
+                type: 'person',
+                sayHello: function() {
+                    return "Hello";
+                }
+            };
+    }
+}
+
+// 工厂方法模式
+class PersonFactory {
+    createPerson(type) {
+        switch(type) {
+            case 'student':
+                return new Student();
+            case 'teacher':
+                return new Teacher();
+            default:
+                return new Person();
+        }
+    }
+}
+
+class Person {
+    sayHello() {
+        return "Hello";
+    }
+}
+
+class Student extends Person {
+    study() {
+        return "学习";
+    }
+}
+
+class Teacher extends Person {
+    teach() {
+        return "教学";
+    }
+}
+
+// 测试
+const factory = new PersonFactory();
+const student = factory.createPerson('student');
+const teacher = factory.createPerson('teacher');
+console.log(student.study()); // 学习
+console.log(teacher.teach()); // 教学</code></pre>
+            </div>
+
+            <h4>3. 建造者模式</h4>
+            <p>
+              <strong>用途：</strong>
+              >将一个复杂对象的构建与它的表示分离，使得同样的构建过程可以创建不同的表示。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>创建复杂对象（如配置对象、表单数据等）</li>
+              <li>需要分步构建对象的场景</li>
+              <li>对象有多个可选属性的场景</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 建造者模式
+class UserBuilder {
+    constructor() {
+        this.user = {
+            name: '',
+            age: 0,
+            email: '',
+            phone: ''
+        };
+    }
+    
+    setName(name) {
+        this.user.name = name;
+        return this;
+    }
+    
+    setAge(age) {
+        this.user.age = age;
+        return this;
+    }
+    
+    setEmail(email) {
+        this.user.email = email;
+        return this;
+    }
+    
+    setPhone(phone) {
+        this.user.phone = phone;
+        return this;
+    }
+    
+    build() {
+        return this.user;
+    }
+}
+
+// 测试
+const user = new UserBuilder()
+    .setName('张三')
+    .setAge(20)
+    .setEmail('zhangsan@example.com')
+    .build();
+
+console.log(user); // { name: '张三', age: 20, email: 'zhangsan@example.com', phone: '' }</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>结构型模式</h3>
+
+            <h4>1. 适配器模式</h4>
+            <p>
+              <strong>用途：</strong>
+              >将一个类的接口转换成客户端希望的另一个接口，使得原本由于接口不兼容而不能一起工作的类可以一起工作。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>整合不同API的接口</li>
+              <li>兼容旧系统</li>
+              <li>第三方库的适配</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 适配器模式
+class OldAPI {
+    getUsers() {
+        return ['用户1', '用户2', '用户3'];
+    }
+}
+
+class NewAPI {
+    fetchUsers() {
+        return {
+            data: ['用户A', '用户B', '用户C'],
+            total: 3
+        };
+    }
+}
+
+// 适配器
+class APIAdapter {
+    constructor(api) {
+        this.api = api;
+    }
+    
+    getUsers() {
+        if (this.api.getUsers) {
+            // 旧API
+            return this.api.getUsers();
+        } else if (this.api.fetchUsers) {
+            // 新API
+            const result = this.api.fetchUsers();
+            return result.data;
+        }
+        return [];
+    }
+}
+
+// 测试
+const oldAPI = new OldAPI();
+const newAPI = new NewAPI();
+
+const oldAdapter = new APIAdapter(oldAPI);
+const newAdapter = new APIAdapter(newAPI);
+
+console.log(oldAdapter.getUsers()); // ['用户1', '用户2', '用户3']
+console.log(newAdapter.getUsers()); // ['用户A', '用户B', '用户C']</code></pre>
+            </div>
+
+            <h4>2. 装饰器模式</h4>
+            <p>
+              <strong>用途：</strong>
+              >动态地给一个对象添加一些额外的职责，就像在墙上刷油漆一样。装饰器模式相比生成子类更为灵活。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>给对象添加额外功能</li>
+              <li>功能的动态组合</li>
+              <li>避免使用继承导致的类爆炸</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 装饰器模式
+class Component {
+    operation() {
+        return "基础操作";
+    }
+}
+
+class Decorator {
+    constructor(component) {
+        this.component = component;
+    }
+    
+    operation() {
+        return this.component.operation();
+    }
+}
+
+class ConcreteDecoratorA extends Decorator {
+    operation() {
+        return `装饰器A(${super.operation()})`;
+    }
+}
+
+class ConcreteDecoratorB extends Decorator {
+    operation() {
+        return `装饰器B(${super.operation()})`;
+    }
+}
+
+// 测试
+const component = new Component();
+const decoratorA = new ConcreteDecoratorA(component);
+const decoratorB = new ConcreteDecoratorB(decoratorA);
+
+console.log(component.operation()); // 基础操作
+console.log(decoratorA.operation()); // 装饰器A(基础操作)
+console.log(decoratorB.operation()); // 装饰器B(装饰器A(基础操作))
+
+// ES7装饰器语法（需要babel支持）
+/*
+function log(target, name, descriptor) {
+    const original = descriptor.value;
+    descriptor.value = function(...args) {
+        console.log(`调用 ${name} 方法`);
+        const result = original.apply(this, args);
+        console.log(`方法 ${name} 返回: ${result}`);
+        return result;
+    };
+    return descriptor;
+}
+
+class Calculator {
+    @log
+    add(a, b) {
+        return a + b;
+    }
+}
+
+const calculator = new Calculator();
+calculator.add(1, 2);
+*/</code></pre>
+            </div>
+
+            <h4>3. 代理模式</h4>
+            <p>
+              <strong>用途：</strong>
+              >为其他对象提供一种代理以控制对这个对象的访问。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>权限控制</li>
+              <li>缓存</li>
+              <li>懒加载</li>
+              <li>日志记录</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 代理模式
+class RealSubject {
+    request() {
+        return "真实主题的请求";
+    }
+}
+
+class Proxy {
+    constructor(realSubject) {
+        this.realSubject = realSubject;
+    }
+    
+    request() {
+        // 可以在这里添加额外的逻辑
+        console.log("代理处理请求");
+        return this.realSubject.request();
+    }
+}
+
+// 缓存代理示例
+class CacheProxy {
+    constructor(calculator) {
+        this.calculator = calculator;
+        this.cache = {};
+    }
+    
+    add(a, b) {
+        const key = `${a}+${b}`;
+        if (this.cache[key]) {
+            console.log("从缓存中获取结果");
+            return this.cache[key];
+        }
+        const result = this.calculator.add(a, b);
+        this.cache[key] = result;
+        console.log("计算并缓存结果");
+        return result;
+    }
+}
+
+class Calculator {
+    add(a, b) {
+        return a + b;
+    }
+}
+
+// 测试
+const calculator = new Calculator();
+const proxy = new CacheProxy(calculator);
+
+console.log(proxy.add(1, 2)); // 计算并缓存结果, 3
+console.log(proxy.add(1, 2)); // 从缓存中获取结果, 3
+console.log(proxy.add(2, 3)); // 计算并缓存结果, 5</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>行为型模式</h3>
+
+            <h4>1. 观察者模式</h4>
+            <p>
+              <strong>用途：</strong>
+              >定义对象间的一种一对多依赖关系，使得每当一个对象状态发生变化时，其相关依赖对象都得到通知并被自动更新。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>事件系统</li>
+              <li>状态管理（如Vue的响应式系统）</li>
+              <li>发布-订阅模式</li>
+              <li>消息队列</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 观察者模式
+class Subject {
+    constructor() {
+        this.observers = [];
+    }
+    
+    addObserver(observer) {
+        this.observers.push(observer);
+    }
+    
+    removeObserver(observer) {
+        this.observers = this.observers.filter(o => o !== observer);
+    }
+    
+    notify(data) {
+        this.observers.forEach(observer => observer.update(data));
+    }
+}
+
+class Observer {
+    constructor(name) {
+        this.name = name;
+    }
+    
+    update(data) {
+        console.log(`${this.name} 收到数据: ${data}`);
+    }
+}
+
+// 测试
+const subject = new Subject();
+const observer1 = new Observer("观察者1");
+const observer2 = new Observer("观察者2");
+
+subject.addObserver(observer1);
+subject.addObserver(observer2);
+subject.notify("测试数据");
+
+// 发布-订阅模式（观察者模式的变体）
+class EventBus {
+    constructor() {
+        this.events = {};
+    }
+    
+    on(event, callback) {
+        if (!this.events[event]) {
+            this.events[event] = [];
+        }
+        this.events[event].push(callback);
+    }
+    
+    off(event, callback) {
+        if (this.events[event]) {
+            this.events[event] = this.events[event].filter(cb => cb !== callback);
+        }
+    }
+    
+    emit(event, data) {
+        if (this.events[event]) {
+            this.events[event].forEach(callback => callback(data));
+        }
+    }
+}
+
+// 测试EventBus
+const eventBus = new EventBus();
+
+function handleClick(data) {
+    console.log('点击事件:', data);
+}
+
+function handleScroll(data) {
+    console.log('滚动事件:', data);
+}
+
+eventBus.on('click', handleClick);
+eventBus.on('scroll', handleScroll);
+eventBus.emit('click', { x: 100, y: 200 });
+eventBus.emit('scroll', { top: 500 });
+eventBus.off('click', handleClick);
+eventBus.emit('click', { x: 200, y: 300 }); // 不会触发</code></pre>
+            </div>
+
+            <h4>2. 策略模式</h4>
+            <p>
+              <strong>用途：</strong>
+              >定义一系列的算法，把它们一个个封装起来，并且使它们可以互相替换。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>多种算法选择</li>
+              <li>表单验证规则</li>
+              <li>支付方式选择</li>
+              <li>排序算法选择</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 策略模式
+class Strategy {
+    execute(a, b) {
+        throw new Error("子类必须实现execute方法");
+    }
+}
+
+class AddStrategy extends Strategy {
+    execute(a, b) {
+        return a + b;
+    }
+}
+
+class SubtractStrategy extends Strategy {
+    execute(a, b) {
+        return a - b;
+    }
+}
+
+class MultiplyStrategy extends Strategy {
+    execute(a, b) {
+        return a * b;
+    }
+}
+
+class Context {
+    constructor(strategy) {
+        this.strategy = strategy;
+    }
+    
+    setStrategy(strategy) {
+        this.strategy = strategy;
+    }
+    
+    executeStrategy(a, b) {
+        return this.strategy.execute(a, b);
+    }
+}
+
+// 测试
+const context = new Context(new AddStrategy());
+console.log('加法:', context.executeStrategy(10, 5)); // 15
+
+context.setStrategy(new SubtractStrategy());
+console.log('减法:', context.executeStrategy(10, 5)); // 5
+
+context.setStrategy(new MultiplyStrategy());
+console.log('乘法:', context.executeStrategy(10, 5)); // 50
+
+// 表单验证示例
+const validationStrategies = {
+    required: (value) => value ? '' : '此字段必填',
+    email: (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) ? '' : '请输入有效的邮箱',
+    minLength: (value, min) => value.length >= min ? '' : `最少需要${min}个字符`,
+    maxLength: (value, max) => value.length <= max ? '' : `最多允许${max}个字符`
+};
+
+function validate(value, rules) {
+    for (const rule of rules) {
+        const [strategy, ...params] = rule;
+        const error = validationStrategies[strategy](value, ...params);
+        if (error) {
+            return error;
+        }
+    }
+    return '';
+}
+
+// 测试验证
+console.log(validate('zhangsan@example.com', [['required'], ['email']])); // ''
+console.log(validate('', [['required'], ['email']])); // '此字段必填'
+console.log(validate('zhangsan', [['required'], ['email']])); // '请输入有效的邮箱'</code></pre>
+            </div>
+
+            <h4>3. 命令模式</h4>
+            <p>
+              <strong>用途：</strong>
+              >将一个请求封装为一个对象，从而使你可用不同的请求对客户进行参数化；对请求排队或记录请求日志，以及支持可撤销的操作。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>操作撤销与重做</li>
+              <li>命令队列</li>
+              <li>宏命令</li>
+              <li>GUI操作（如按钮点击）</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 命令模式
+class Command {
+    execute() {
+        throw new Error("子类必须实现execute方法");
+    }
+    
+    undo() {
+        throw new Error("子类必须实现undo方法");
+    }
+}
+
+class Light {
+    turnOn() {
+        console.log("灯打开了");
+    }
+    
+    turnOff() {
+        console.log("灯关闭了");
+    }
+}
+
+class TurnOnCommand extends Command {
+    constructor(light) {
+        super();
+        this.light = light;
+    }
+    
+    execute() {
+        this.light.turnOn();
+    }
+    
+    undo() {
+        this.light.turnOff();
+    }
+}
+
+class TurnOffCommand extends Command {
+    constructor(light) {
+        super();
+        this.light = light;
+    }
+    
+    execute() {
+        this.light.turnOff();
+    }
+    
+    undo() {
+        this.light.turnOn();
+    }
+}
+
+class RemoteControl {
+    constructor() {
+        this.command = null;
+        this.history = [];
+    }
+    
+    setCommand(command) {
+        this.command = command;
+    }
+    
+    pressButton() {
+        if (this.command) {
+            this.command.execute();
+            this.history.push(this.command);
+        }
+    }
+    
+    pressUndo() {
+        const command = this.history.pop();
+        if (command) {
+            command.undo();
+        }
+    }
+}
+
+// 测试
+const light = new Light();
+const turnOnCommand = new TurnOnCommand(light);
+const turnOffCommand = new TurnOffCommand(light);
+
+const remote = new RemoteControl();
+
+remote.setCommand(turnOnCommand);
+remote.pressButton(); // 灯打开了
+
+remote.setCommand(turnOffCommand);
+remote.pressButton(); // 灯关闭了
+
+remote.pressUndo(); // 灯打开了
+remote.pressUndo(); // 灯关闭了</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>设计模式最佳实践</h3>
+            <ul>
+              <li>只在必要时使用设计模式，不要过度设计</li>
+              <li>选择适合当前场景的设计模式</li>
+              <li>理解设计模式的核心思想，而不是死记硬背实现</li>
+              <li>结合ES6+特性（如Class、箭头函数等）实现设计模式</li>
+              <li>在团队中统一设计模式的使用规范</li>
+              <li>通过设计模式提高代码的可维护性和可扩展性</li>
+            </ul>
+            <button class="button" onclick="testDesignPatterns()">
+              测试设计模式
+            </button>
+            <div class="result" id="design-patterns-result"></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- 底部 -->
+      <footer>
+        <p>&copy; 2026 JavaScript高级学习</p>
+      </footer>
+    </div>
+
+    <script>
+      // 复制代码功能
+      function copyCode(button) {
+        const codeBlock = button.nextElementSibling
+        const code = codeBlock.textContent
+        navigator.clipboard.writeText(code).then(() => {
+          button.textContent = '已复制'
+          setTimeout(() => {
+            button.textContent = '复制'
+          }, 2000)
+        })
+      }
+
+      // 设计模式测试
+      function testDesignPatterns() {
+        let result = '开始执行设计模式测试...<br><br>'
+        const resultElement = document.getElementById('design-patterns-result')
+
+        // 1. 单例模式测试
+        result += '1. 单例模式测试:<br>'
+        const Singleton = (function () {
+          let instance
+
+          function createInstance() {
+            return {
+              name: '单例实例',
+              method: function () {
+                return '单例方法'
+              }
+            }
+          }
+
+          return {
+            getInstance: function () {
+              if (!instance) {
+                instance = createInstance()
+              }
+              return instance
+            }
+          }
+        })()
+
+        const singleton1 = Singleton.getInstance()
+        const singleton2 = Singleton.getInstance()
+        result += `   singleton1 === singleton2: ${singleton1 === singleton2}<br>`
+
+        // 2. 工厂模式测试
+        result += '<br>2. 工厂模式测试:<br>'
+        function createPerson(type) {
+          switch (type) {
+            case 'student':
+              return {
+                type: 'student',
+                study: function () {
+                  return '学习'
+                }
+              }
+            case 'teacher':
+              return {
+                type: 'teacher',
+                teach: function () {
+                  return '教学'
+                }
+              }
+            default:
+              return {
+                type: 'person',
+                sayHello: function () {
+                  return 'Hello'
+                }
+              }
+          }
+        }
+
+        const student = createPerson('student')
+        const teacher = createPerson('teacher')
+        result += `   student.study(): ${student.study()}<br>`
+        result += `   teacher.teach(): ${teacher.teach()}<br>`
+
+        // 3. 建造者模式测试
+        result += '<br>3. 建造者模式测试:<br>'
+        class UserBuilder {
+          constructor() {
+            this.user = {
+              name: '',
+              age: 0,
+              email: ''
+            }
+          }
+
+          setName(name) {
+            this.user.name = name
+            return this
+          }
+
+          setAge(age) {
+            this.user.age = age
+            return this
+          }
+
+          setEmail(email) {
+            this.user.email = email
+            return this
+          }
+
+          build() {
+            return this.user
+          }
+        }
+
+        const user = new UserBuilder()
+          .setName('张三')
+          .setAge(20)
+          .setEmail('zhangsan@example.com')
+          .build()
+        result += `   构建的用户: ${JSON.stringify(user)}<br>`
+
+        // 4. 观察者模式测试
+        result += '<br>4. 观察者模式测试:<br>'
+        class Subject {
+          constructor() {
+            this.observers = []
+            this.messages = []
+          }
+
+          addObserver(observer) {
+            this.observers.push(observer)
+          }
+
+          notify(data) {
+            this.observers.forEach((observer) => {
+              this.messages.push(`${observer.name} 收到数据: ${data}`)
+            })
+          }
+        }
+
+        class Observer {
+          constructor(name) {
+            this.name = name
+          }
+        }
+
+        const subject = new Subject()
+        const observer1 = new Observer('观察者1')
+        const observer2 = new Observer('观察者2')
+
+        subject.addObserver(observer1)
+        subject.addObserver(observer2)
+        subject.notify('测试数据')
+        result += `   ${subject.messages.join('<br>   ')}<br>`
+
+        // 5. 策略模式测试
+        result += '<br>5. 策略模式测试:<br>'
+        class AddStrategy {
+          execute(a, b) {
+            return a + b
+          }
+        }
+
+        class SubtractStrategy {
+          execute(a, b) {
+            return a - b
+          }
+        }
+
+        class Context {
+          constructor(strategy) {
+            this.strategy = strategy
+          }
+
+          executeStrategy(a, b) {
+            return this.strategy.execute(a, b)
+          }
+        }
+
+        const addContext = new Context(new AddStrategy())
+        const subtractContext = new Context(new SubtractStrategy())
+        result += `   10 + 5 = ${addContext.executeStrategy(10, 5)}<br>`
+        result += `   10 - 5 = ${subtractContext.executeStrategy(10, 5)}<br>`
+
+        // 6. 适配器模式测试
+        result += '<br>6. 适配器模式测试:<br>'
+        class OldAPI {
+          getUsers() {
+            return ['用户1', '用户2', '用户3']
+          }
+        }
+
+        class NewAPI {
+          fetchUsers() {
+            return {
+              data: ['用户A', '用户B', '用户C'],
+              total: 3
+            }
+          }
+        }
+
+        class APIAdapter {
+          constructor(api) {
+            this.api = api
+          }
+
+          getUsers() {
+            if (this.api.getUsers) {
+              return this.api.getUsers()
+            } else if (this.api.fetchUsers) {
+              const result = this.api.fetchUsers()
+              return result.data
+            }
+            return []
+          }
+        }
+
+        const oldAPI = new OldAPI()
+        const newAPI = new NewAPI()
+        const oldAdapter = new APIAdapter(oldAPI)
+        const newAdapter = new APIAdapter(newAPI)
+        result += `   旧API用户: ${oldAdapter.getUsers().join(', ')}<br>`
+        result += `   新API用户: ${newAdapter.getUsers().join(', ')}<br>`
+
+        result += '<br>所有测试完成！<br>'
+        resultElement.innerHTML = result
+      }
+    </script>
+  </body>
+</html>

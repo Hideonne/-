@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>闭包与作用域 - JavaScript高级学习</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        margin: 20px;
+        background-color: #f5f5f5;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background-color: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        color: #333;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      h2 {
+        color: #555;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+        margin-top: 30px;
+        margin-bottom: 20px;
+      }
+      h3 {
+        color: #666;
+        margin-top: 15px;
+        margin-bottom: 10px;
+      }
+      p {
+        margin: 10px 0;
+      }
+      .example {
+        background-color: #f9f9f9;
+        padding: 15px;
+        border-radius: 5px;
+        margin: 10px 0;
+        border-left: 4px solid #3498db;
+      }
+      code {
+        font-family: 'Courier New', Courier, monospace;
+        background-color: #f4f4f4;
+        padding: 2px 5px;
+        border-radius: 3px;
+      }
+      pre {
+        background-color: #f4f4f4;
+        padding: 10px;
+        border-radius: 5px;
+        overflow-x: auto;
+      }
+      .button {
+        background-color: #3498db;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin: 5px;
+      }
+      .button:hover {
+        background-color: #2980b9;
+      }
+      .result {
+        background-color: #e8f4f8;
+        padding: 10px;
+        border-radius: 5px;
+        margin: 10px 0;
+        border: 1px solid #b3d9e6;
+      }
+      ul {
+        margin-left: 20px;
+      }
+      li {
+        margin: 5px 0;
+      }
+      .nav {
+        background-color: #333;
+        color: white;
+        padding: 10px;
+        border-radius: 5px;
+        margin: 10px 0;
+      }
+      .nav a {
+        color: white;
+        text-decoration: none;
+        margin: 0 10px;
+        padding: 5px 10px;
+        border-radius: 3px;
+        transition: background-color 0.3s;
+      }
+      .nav a:hover {
+        background-color: #555;
+      }
+      footer {
+        text-align: center;
+        margin-top: 20px;
+        padding: 10px;
+        background-color: #f2f2f2;
+        border-radius: 5px;
+      }
+      .code-block {
+        position: relative;
+        margin: 10px 0;
+      }
+      .copy-btn {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        padding: 3px 8px;
+        font-size: 12px;
+        background-color: #ddd;
+        border: none;
+        border-radius: 3px;
+        cursor: pointer;
+      }
+      .copy-btn:hover {
+        background-color: #ccc;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- 头部 -->
+      <header>
+        <h1>JavaScript高级学习</h1>
+        <p>
+          本页面展示了JavaScript的ES6+特性、异步编程、闭包与作用域、原型链与继承、设计模式、函数式编程、错误处理、模块化等高级知识点
+        </p>
+      </header>
+
+      <!-- 导航 -->
+      <nav class="nav">
+        <a href="index.html">首页</a>
+        <a href="es6.html">ES6+特性</a>
+        <a href="async.html">异步编程</a>
+        <a href="closure.html">闭包与作用域</a>
+        <a href="prototype.html">原型链与继承</a>
+        <a href="class.html">Class类</a>
+        <a href="design-patterns.html">设计模式</a>
+        <a href="functional.html">函数式编程</a>
+        <a href="error-handling.html">错误处理</a>
+        <a href="modular.html">模块化</a>
+      </nav>
+
+      <!-- 主要内容 -->
+      <main>
+        <!-- 闭包与作用域 -->
+        <section id="closure">
+          <h2>3. 闭包与作用域</h2>
+
+          <div class="example">
+            <h3>作用域的类型</h3>
+            <p>JavaScript中的作用域分为以下几种：</p>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 1. 全局作用域
+const globalVar = "全局变量"; // 在任何地方都可以访问
+
+// 2. 函数作用域
+function functionScope() {
+    const functionVar = "函数变量"; // 只在函数内部可以访问
+    console.log(functionVar); // 可以访问
+}
+
+functionScope();
+// console.log(functionVar); // 错误：functionVar未定义
+
+// 3. 块级作用域（ES6+）
+if (true) {
+    let blockVar = "块级变量"; // 只在块内部可以访问
+    const blockConst = "块级常量"; // 只在块内部可以访问
+    console.log(blockVar, blockConst); // 可以访问
+}
+
+// console.log(blockVar); // 错误：blockVar未定义
+// console.log(blockConst); // 错误：blockConst未定义
+
+// var没有块级作用域
+if (true) {
+    var varVar = "var变量"; // 函数级作用域
+    console.log(varVar); // 可以访问
+}
+
+console.log(varVar); // 可以访问，因为var没有块级作用域</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>作用域链</h3>
+            <p>当访问一个变量时，JavaScript会按照以下顺序查找：</p>
+            <ol>
+              <li>当前作用域</li>
+              <li>外部函数作用域（如果有）</li>
+              <li>全局作用域</li>
+            </ol>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>const globalVar = "全局变量";
+
+function outerFunction() {
+    const outerVar = "外部变量";
+    
+    function innerFunction() {
+        const innerVar = "内部变量";
+        console.log(innerVar); // 内部作用域
+        console.log(outerVar); // 外部函数作用域
+        console.log(globalVar); // 全局作用域
+    }
+    
+    innerFunction();
+}
+
+outerFunction();
+
+// 变量遮蔽
+const name = "全局name";
+
+function testScoping() {
+    const name = "函数name";
+    console.log(name); // 输出: 函数name（遮蔽了全局name）
+    
+    if (true) {
+        const name = "块级name";
+        console.log(name); // 输出: 块级name（遮蔽了函数name）
+    }
+    
+    console.log(name); // 输出: 函数name（块级name的作用域结束）
+}
+
+testScoping();
+console.log(name); // 输出: 全局name</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>闭包的定义与原理</h3>
+            <p>闭包是指有权访问另一个函数作用域中变量的函数。</p>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 基本闭包
+function outerFunction() {
+    const outerVar = "外部变量";
+    
+    function innerFunction() {
+        // 内部函数可以访问外部函数的变量
+        console.log(outerVar);
+    }
+    
+    return innerFunction;
+}
+
+// 创建闭包
+const closure = outerFunction();
+// 即使outerFunction执行完毕，innerFunction仍然可以访问outerVar
+closure(); // 输出: 外部变量
+
+// 闭包的原理
+// 当innerFunction被创建时，它会捕获外部作用域的变量
+// 即使外部函数执行完毕，这些变量仍然被保存在内存中
+// 直到闭包被销毁</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>闭包的应用场景</h3>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 1. 计数器
+function createCounter() {
+    let count = 0;
+    return {
+        increment: () => count++,
+        decrement: () => count--,
+        getCount: () => count
+    };
+}
+
+const counter = createCounter();
+counter.increment();
+counter.increment();
+console.log(counter.getCount()); // 2
+
+// 2. 模块化
+const module = (function() {
+    // 私有变量
+    let privateVar = "私有变量";
+    
+    // 私有方法
+    function privateMethod() {
+        console.log("私有方法");
+    }
+    
+    // 暴露公共接口
+    return {
+        publicVar: "公共变量",
+        publicMethod: function() {
+            console.log("公共方法访问", privateVar);
+            privateMethod();
+        }
+    };
+})();
+
+console.log(module.publicVar); // 可以访问
+module.publicMethod(); // 可以访问
+// console.log(module.privateVar); // 不能访问
+// module.privateMethod(); // 不能访问
+
+// 3. 函数工厂
+function createGreeting(greeting) {
+    return function(name) {
+        return `${greeting}, ${name}!`;
+    };
+}
+
+const sayHello = createGreeting("Hello");
+const sayHi = createGreeting("Hi");
+
+console.log(sayHello("张三")); // Hello, 张三!
+console.log(sayHi("李四")); // Hi, 李四!
+
+// 4. 事件处理
+function setupEventHandlers() {
+    let count = 0;
+    
+    document.getElementById('btn').addEventListener('click', function() {
+        count++;
+        console.log(`点击了 ${count} 次`);
+    });
+}
+
+// 5. 防抖和节流
+function debounce(func, wait) {
+    let timeout;
+    return function(...args) {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => func.apply(this, args), wait);
+    };
+}
+
+// 6. 维护状态
+function createState() {
+    let state = {};
+    
+    return {
+        get: function(key) {
+            return state[key];
+        },
+        set: function(key, value) {
+            state[key] = value;
+        },
+        clear: function() {
+            state = {};
+        }
+    };
+}
+
+const appState = createState();
+appState.set('user', { name: '张三' });
+console.log(appState.get('user')); // { name: '张三' }</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>闭包的优缺点</h3>
+            <h4>优点：</h4>
+            <ul>
+              <li>保护变量不被外部访问，实现封装</li>
+              <li>保持变量在内存中，实现状态管理</li>
+              <li>创建独立的词法环境，避免变量污染</li>
+              <li>实现模块化编程</li>
+            </ul>
+
+            <h4>缺点：</h4>
+            <ul>
+              <li>可能导致内存泄漏（如果闭包引用的变量过大或生命周期过长）</li>
+              <li>增加内存使用</li>
+              <li>可能使代码难以理解和调试</li>
+            </ul>
+
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 内存泄漏示例
+function createMemoryLeak() {
+    const largeArray = new Array(1000000).fill('data'); // 大数组
+    
+    return function() {
+        console.log('闭包被调用');
+        // 即使不使用largeArray，它也会被闭包引用，不会被垃圾回收
+    };
+}
+
+const leakyFunction = createMemoryLeak();
+// 解决方法：不再需要时，将闭包引用设为null
+// leakyFunction = null; // 这样largeArray就可以被垃圾回收了
+
+// 避免内存泄漏的最佳实践
+function createSafeClosure() {
+    let data = 'some data';
+    
+    return function() {
+        console.log(data);
+        // 不再需要data时，可以清除引用
+        // data = null;
+    };
+}</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>立即执行函数表达式（IIFE）</h3>
+            <p>IIFE是一种创建闭包的常用方式，用于创建独立的作用域。</p>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 基本IIFE
+(function() {
+    const privateVar = "私有变量";
+    console.log(privateVar); // 可以访问
+})();
+
+// console.log(privateVar); // 错误：privateVar未定义
+
+// 带参数的IIFE
+(function(name, age) {
+    console.log(`Hello, ${name}! You are ${age} years old.`);
+})("张三", 20); // 输出: Hello, 张三! You are 20 years old.
+
+// 箭头函数IIFE
+(() => {
+    console.log("箭头函数IIFE");
+})();
+
+// IIFE用于模块化
+const myModule = (function() {
+    let count = 0;
+    
+    return {
+        increment: function() {
+            count++;
+            return count;
+        },
+        getCount: function() {
+            return count;
+        }
+    };
+})();
+
+console.log(myModule.increment()); // 1
+console.log(myModule.getCount()); // 1</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>词法作用域</h3>
+            <p>
+              词法作用域是指变量的作用域由它在代码中的位置决定，而不是由函数的调用位置决定。
+            </p>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>const globalVar = "全局变量";
+
+function outer() {
+    const outerVar = "外部变量";
+    
+    function inner() {
+        // 词法作用域：inner函数可以访问outerVar和globalVar
+        console.log(outerVar);
+        console.log(globalVar);
+    }
+    
+    return inner;
+}
+
+function anotherFunction() {
+    const outerVar = "另一个外部变量";
+    const inner = outer();
+    inner(); // 仍然输出: 外部变量 全局变量
+    // 因为inner的词法作用域是在outer函数中定义的
+}
+
+anotherFunction();</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>this在闭包中的行为</h3>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// this在普通函数中的行为
+const obj = {
+    name: "张三",
+    sayHello: function() {
+        console.log(`Hello, ${this.name}!`);
+        
+        // 闭包中的this
+        function inner() {
+            console.log(`Inner: Hello, ${this.name}!`); // this指向全局对象
+        }
+        
+        inner();
+    }
+};
+
+obj.sayHello(); // 输出: Hello, 张三! Inner: Hello, undefined!
+
+// 解决方法1: 使用that
+const obj2 = {
+    name: "李四",
+    sayHello: function() {
+        const that = this;
+        
+        function inner() {
+            console.log(`Inner: Hello, ${that.name}!`); // 使用that
+        }
+        
+        inner();
+    }
+};
+
+obj2.sayHello(); // 输出: Inner: Hello, 李四!
+
+// 解决方法2: 使用箭头函数
+const obj3 = {
+    name: "王五",
+    sayHello: function() {
+        const inner = () => {
+            console.log(`Inner: Hello, ${this.name}!`); // 箭头函数继承外部this
+        };
+        
+        inner();
+    }
+};
+
+obj3.sayHello(); // 输出: Inner: Hello, 王五!</code></pre>
+            </div>
+            <button class="button" onclick="testClosure()">
+              测试闭包与作用域
+            </button>
+            <div class="result" id="closure-result"></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- 底部 -->
+      <footer>
+        <p>&copy; 2026 JavaScript高级学习</p>
+      </footer>
+    </div>
+
+    <script>
+      // 复制代码功能
+      function copyCode(button) {
+        const codeBlock = button.nextElementSibling
+        const code = codeBlock.textContent
+        navigator.clipboard.writeText(code).then(() => {
+          button.textContent = '已复制'
+          setTimeout(() => {
+            button.textContent = '复制'
+          }, 2000)
+        })
+      }
+
+      // 闭包与作用域测试
+      function testClosure() {
+        let result = ''
+        const resultElement = document.getElementById('closure-result')
+
+        result += '开始执行闭包与作用域测试...<br><br>'
+        resultElement.innerHTML = result
+
+        // 1. 测试作用域类型
+        function testScopes() {
+          result += '1. 作用域类型测试:<br>'
+
+          // 全局作用域
+          const globalVar = '全局变量'
+          result += `   全局变量: ${globalVar}<br>`
+
+          // 函数作用域
+          function functionScope() {
+            const functionVar = '函数变量'
+            result += `   函数变量: ${functionVar}<br>`
+
+            // 块级作用域
+            if (true) {
+              let blockVar = '块级变量'
+              const blockConst = '块级常量'
+              result += `   块级变量: ${blockVar}<br>`
+              result += `   块级常量: ${blockConst}<br>`
+            }
+
+            // var没有块级作用域
+            if (true) {
+              var varVar = 'var变量'
+            }
+            result += `   var变量: ${varVar}<br>`
+          }
+
+          functionScope()
+          result += '<br>'
+        }
+
+        // 2. 测试作用域链
+        function testScopeChain() {
+          result += '2. 作用域链测试:<br>'
+
+          const globalVar = '全局变量'
+
+          function outerFunction() {
+            const outerVar = '外部变量'
+
+            function innerFunction() {
+              const innerVar = '内部变量'
+              result += `   内部变量: ${innerVar}<br>`
+              result += `   外部变量: ${outerVar}<br>`
+              result += `   全局变量: ${globalVar}<br>`
+            }
+
+            innerFunction()
+          }
+
+          outerFunction()
+          result += '<br>'
+        }
+
+        // 3. 测试闭包基本功能
+        function testBasicClosure() {
+          result += '3. 闭包基本功能测试:<br>'
+
+          function outerFunction() {
+            const outerVar = '外部变量'
+
+            function innerFunction() {
+              return outerVar
+            }
+
+            return innerFunction
+          }
+
+          const closure = outerFunction()
+          const closureResult = closure()
+          result += `   闭包访问外部变量: ${closureResult}<br>`
+          result += '<br>'
+        }
+
+        // 4. 测试闭包应用：计数器
+        function testCounterClosure() {
+          result += '4. 闭包应用：计数器测试:<br>'
+
+          function createCounter() {
+            let count = 0
+            return {
+              increment: () => count++,
+              decrement: () => count--,
+              getCount: () => count
+            }
+          }
+
+          const counter = createCounter()
+          counter.increment()
+          counter.increment()
+          counter.decrement()
+          const countResult = counter.getCount()
+          result += `   计数器值: ${countResult}<br>`
+          result += '<br>'
+        }
+
+        // 5. 测试闭包应用：模块化
+        function testModuleClosure() {
+          result += '5. 闭包应用：模块化测试:<br>'
+
+          const module = (function () {
+            let privateVar = '私有变量'
+
+            function privateMethod() {
+              return '私有方法执行'
+            }
+
+            return {
+              publicVar: '公共变量',
+              publicMethod: function () {
+                return `公共方法访问: ${privateVar}, ${privateMethod()}`
+              }
+            }
+          })()
+
+          result += `   公共变量: ${module.publicVar}<br>`
+          result += `   公共方法: ${module.publicMethod()}<br>`
+          result += '<br>'
+        }
+
+        // 6. 测试闭包应用：函数工厂
+        function testFunctionFactory() {
+          result += '6. 闭包应用：函数工厂测试:<br>'
+
+          function createGreeting(greeting) {
+            return function (name) {
+              return `${greeting}, ${name}!`
+            }
+          }
+
+          const sayHello = createGreeting('Hello')
+          const sayHi = createGreeting('Hi')
+
+          result += `   sayHello('张三'): ${sayHello('张三')}<br>`
+          result += `   sayHi('李四'): ${sayHi('李四')}<br>`
+          result += '<br>'
+        }
+
+        // 7. 测试IIFE
+        function testIIFE() {
+          result += '7. 立即执行函数表达式（IIFE）测试:<br>'
+
+          const iifeResult = (function (name, age) {
+            return `Hello, ${name}! You are ${age} years old.`
+          })('张三', 20)
+
+          result += `   IIFE结果: ${iifeResult}<br>`
+          result += '<br>'
+        }
+
+        // 8. 测试this在闭包中的行为
+        function testThisInClosure() {
+          result += '8. this在闭包中的行为测试:<br>'
+
+          const obj = {
+            name: '张三',
+            sayHello: function () {
+              const that = this
+
+              function inner() {
+                return `普通函数this.name: ${this.name}`
+              }
+
+              const arrowInner = () => {
+                return `箭头函数this.name: ${this.name}`
+              }
+
+              return {
+                normal: inner(),
+                arrow: arrowInner()
+              }
+            }
+          }
+
+          const thisResult = obj.sayHello()
+          result += `   ${thisResult.normal}<br>`
+          result += `   ${thisResult.arrow}<br>`
+          result += '<br>'
+        }
+
+        // 执行所有测试
+        testScopes()
+        testScopeChain()
+        testBasicClosure()
+        testCounterClosure()
+        testModuleClosure()
+        testFunctionFactory()
+        testIIFE()
+        testThisInClosure()
+
+        result += '所有测试完成！<br>'
+        resultElement.innerHTML = result
+      }
+    </script>
+  </body>
+</html>

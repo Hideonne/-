@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM操作 - JavaScript基础学习</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #555;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+        h3 {
+            color: #666;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+        p {
+            margin: 10px 0;
+        }
+        .example {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            border-left: 4px solid #3498db;
+        }
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #f4f4f4;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        .button {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .button:hover {
+            background-color: #2980b9;
+        }
+        .result {
+            background-color: #e8f4f8;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            border: 1px solid #b3d9e6;
+        }
+        ul {
+            margin-left: 20px;
+        }
+        li {
+            margin: 5px 0;
+        }
+        .nav {
+            background-color: #333;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+            padding: 5px 10px;
+            border-radius: 3px;
+            transition: background-color 0.3s;
+        }
+        .nav a:hover {
+            background-color: #555;
+        }
+        .demo-box {
+            background-color: #f0f0f0;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .demo-box input {
+            padding: 8px;
+            margin: 5px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+        }
+        .demo-box button {
+            padding: 8px 16px;
+            margin: 5px;
+            border: none;
+            border-radius: 3px;
+            background-color: #3498db;
+            color: white;
+            cursor: pointer;
+        }
+        .demo-box button:hover {
+            background-color: #2980b9;
+        }
+        .demo-box p {
+            margin: 10px 0;
+        }
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f2f2f2;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header>
+            <h1>JavaScript基础学习</h1>
+            <p>本页面展示了JavaScript的变量与数据类型、运算符与表达式、控制流、函数、对象与数组、DOM操作、事件处理等核心知识点</p>
+        </header>
+
+        <!-- 导航 -->
+        <nav class="nav">
+            <a href="index.html">首页</a>
+            <a href="variables.html">变量与数据类型</a>
+            <a href="operators.html">运算符与表达式</a>
+            <a href="control-flow.html">控制流</a>
+            <a href="functions.html">函数</a>
+            <a href="objects-arrays.html">对象与数组</a>
+            <a href="dom.html">DOM操作</a>
+            <a href="events.html">事件处理</a>
+            <a href="built-in.html">内置对象</a>
+        </nav>
+
+        <!-- 主要内容 -->
+        <main>
+            <!-- DOM操作 -->
+            <section id="dom">
+                <h2>6. DOM操作</h2>
+                <div class="example">
+                    <h3>DOM操作示例</h3>
+                    <div class="demo-box">
+                        <h4>DOM操作演示</h4>
+                        <p id="demo-text">这是一个演示文本</p>
+                        <input type="text" id="input-text" placeholder="请输入文本">
+                        <button onclick="changeText()">修改文本</button>
+                        <button onclick="addElement()">添加元素</button>
+                        <button onclick="removeElement()">删除元素</button>
+                        <div id="demo-container"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 底部 -->
+        <footer>
+            <p>&copy; 2026 JavaScript基础学习</p>
+        </footer>
+    </div>
+
+    <script>
+        // DOM操作
+        function changeText() {
+            let inputText = document.getElementById("input-text").value;
+            if (inputText) {
+                document.getElementById("demo-text").textContent = inputText;
+            }
+        }
+
+        function addElement() {
+            let container = document.getElementById("demo-container");
+            let newElement = document.createElement("p");
+            newElement.textContent = "这是一个新添加的元素";
+            newElement.style.color = "#3498db";
+            container.appendChild(newElement);
+        }
+
+        function removeElement() {
+            let container = document.getElementById("demo-container");
+            if (container.firstChild) {
+                container.removeChild(container.firstChild);
+            }
+        }
+    </script>
+</body>
+</html>
