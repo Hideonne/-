@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>函数式编程 - JavaScript高级学习</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        margin: 20px;
+        background-color: #f5f5f5;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background-color: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        color: #333;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      h2 {
+        color: #555;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+        margin-top: 30px;
+        margin-bottom: 20px;
+      }
+      h3 {
+        color: #666;
+        margin-top: 15px;
+        margin-bottom: 10px;
+      }
+      p {
+        margin: 10px 0;
+      }
+      .example {
+        background-color: #f9f9f9;
+        padding: 15px;
+        border-radius: 5px;
+        margin: 10px 0;
+        border-left: 4px solid #3498db;
+      }
+      code {
+        font-family: 'Courier New', Courier, monospace;
+        background-color: #f4f4f4;
+        padding: 2px 5px;
+        border-radius: 3px;
+      }
+      pre {
+        background-color: #f4f4f4;
+        padding: 10px;
+        border-radius: 5px;
+        overflow-x: auto;
+      }
+      .button {
+        background-color: #3498db;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin: 5px;
+      }
+      .button:hover {
+        background-color: #2980b9;
+      }
+      .result {
+        background-color: #e8f4f8;
+        padding: 10px;
+        border-radius: 5px;
+        margin: 10px 0;
+        border: 1px solid #b3d9e6;
+      }
+      ul {
+        margin-left: 20px;
+      }
+      li {
+        margin: 5px 0;
+      }
+      .nav {
+        background-color: #333;
+        color: white;
+        padding: 10px;
+        border-radius: 5px;
+        margin: 10px 0;
+      }
+      .nav a {
+        color: white;
+        text-decoration: none;
+        margin: 0 10px;
+        padding: 5px 10px;
+        border-radius: 3px;
+        transition: background-color 0.3s;
+      }
+      .nav a:hover {
+        background-color: #555;
+      }
+      footer {
+        text-align: center;
+        margin-top: 20px;
+        padding: 10px;
+        background-color: #f2f2f2;
+        border-radius: 5px;
+      }
+      .code-block {
+        position: relative;
+        margin: 10px 0;
+      }
+      .copy-btn {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        padding: 3px 8px;
+        font-size: 12px;
+        background-color: #ddd;
+        border: none;
+        border-radius: 3px;
+        cursor: pointer;
+      }
+      .copy-btn:hover {
+        background-color: #ccc;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- 头部 -->
+      <header>
+        <h1>JavaScript高级学习</h1>
+        <p>
+          本页面展示了JavaScript的ES6+特性、异步编程、闭包与作用域、原型链与继承、设计模式、函数式编程、错误处理、模块化等高级知识点
+        </p>
+      </header>
+
+      <!-- 导航 -->
+      <nav class="nav">
+        <a href="index.html">首页</a>
+        <a href="es6.html">ES6+特性</a>
+        <a href="async.html">异步编程</a>
+        <a href="closure.html">闭包与作用域</a>
+        <a href="prototype.html">原型链与继承</a>
+        <a href="class.html">Class类</a>
+        <a href="design-patterns.html">设计模式</a>
+        <a href="functional.html">函数式编程</a>
+        <a href="error-handling.html">错误处理</a>
+        <a href="modular.html">模块化</a>
+      </nav>
+
+      <!-- 主要内容 -->
+      <main>
+        <!-- 函数式编程 -->
+        <section id="functional">
+          <h2>6. 函数式编程</h2>
+
+          <div class="example">
+            <h3>函数式编程概述</h3>
+            <p>
+              函数式编程是一种编程范式，它将计算视为函数的求值，避免状态变化和副作用。在JavaScript中，函数式编程可以帮助我们编写更简洁、可维护、可测试的代码。
+            </p>
+            <p><strong>核心概念：</strong></p>
+            <ul>
+              <li>纯函数</li>
+              <li>高阶函数</li>
+              <li>不可变性</li>
+              <li>函数组合</li>
+              <li>柯里化</li>
+              <li>递归</li>
+            </ul>
+          </div>
+
+          <div class="example">
+            <h3>纯函数</h3>
+            <p>
+              <strong>用途：</strong>
+              >纯函数是指给定相同的输入，总是返回相同的输出，并且没有副作用的函数。纯函数是函数式编程的基础。
+            </p>
+            <p><strong>特点：</strong></p>
+            <ul>
+              <li>相同输入总是产生相同输出</li>
+              <li>没有副作用（不修改外部状态）</li>
+              <li>不依赖外部状态</li>
+              <li>易于测试和推理</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 纯函数
+function add(a, b) {
+    return a + b;
+}
+
+function multiply(a, b) {
+    return a * b;
+}
+
+function capitalize(str) {
+    return str.charAt(0).toUpperCase() + str.slice(1);
+}
+
+// 不纯的函数（有副作用）
+let count = 0;
+function increment() {
+    count++; // 修改外部状态
+    return count;
+}
+
+// 不纯的函数（依赖外部状态）
+function getCurrentCount() {
+    return count; // 依赖外部状态
+}
+
+// 不纯的函数（修改参数）
+function addToArray(arr, item) {
+    arr.push(item); // 修改参数
+    return arr;
+}
+
+// 纯函数版本
+function addToArrayPure(arr, item) {
+    return [...arr, item]; // 创建新数组
+}</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>高阶函数</h3>
+            <p>
+              <strong>用途：</strong>
+              >高阶函数是指可以接受函数作为参数，或者返回函数的函数。它们是函数式编程的重要工具。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>函数参数化</li>
+              <li>行为抽象</li>
+              <li>函数工厂</li>
+              <li>回调函数</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 高阶函数：接受函数作为参数
+function forEach(array, callback) {
+    for (let i = 0; i < array.length; i++) {
+        callback(array[i], i, array);
+    }
+}
+
+// 高阶函数：返回函数
+function multiplyBy(factor) {
+    return function(number) {
+        return number * factor;
+    };
+}
+
+// 高阶函数：同时接受和返回函数
+function withErrorHandling(func) {
+    return function(...args) {
+        try {
+            return func(...args);
+        } catch (error) {
+            console.error('Error:', error);
+            return null;
+        }
+    };
+}
+
+// 使用示例
+const numbers = [1, 2, 3, 4, 5];
+
+forEach(numbers, (num, index) => {
+    console.log(`索引 ${index}: ${num}`);
+});
+
+const multiplyByTwo = multiplyBy(2);
+const multiplyByThree = multiplyBy(3);
+
+console.log(multiplyByTwo(5)); // 10
+console.log(multiplyByThree(5)); // 15
+
+const safeDivide = withErrorHandling((a, b) => {
+    if (b === 0) {
+        throw new Error('除数不能为零');
+    }
+    return a / b;
+});
+
+console.log(safeDivide(10, 2)); // 5
+console.log(safeDivide(10, 0)); // null（并打印错误）</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>不可变性</h3>
+            <p>
+              <strong>用途：</strong>
+              >不可变性是指数据一旦创建就不能被修改。在函数式编程中，我们通常创建新的数据结构而不是修改现有的。
+            </p>
+            <p><strong>优点：</strong></p>
+            <ul>
+              <li>避免意外的副作用</li>
+              <li>简化状态管理</li>
+              <li>便于并发编程</li>
+              <li>提高代码可预测性</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 不可变操作
+
+// 数组操作
+const originalArray = [1, 2, 3];
+
+// 错误：直接修改原数组
+// originalArray.push(4);
+
+// 正确：创建新数组
+const newArray = [...originalArray, 4];
+console.log(originalArray); // [1, 2, 3]
+console.log(newArray); // [1, 2, 3, 4]
+
+// 移除元素
+const arrayWithoutSecond = originalArray.filter((_, index) => index !== 1);
+console.log(arrayWithoutSecond); // [1, 3]
+
+// 更新元素
+const arrayWithUpdated = originalArray.map((num, index) => 
+    index === 1 ? num * 2 : num
+);
+console.log(arrayWithUpdated); // [1, 4, 3]
+
+// 对象操作
+const originalObject = { name: '张三', age: 20 };
+
+// 错误：直接修改原对象
+// originalObject.age = 21;
+
+// 正确：创建新对象
+const newObject = { ...originalObject, age: 21 };
+console.log(originalObject); // { name: '张三', age: 20 }
+console.log(newObject); // { name: '张三', age: 21 }
+
+// 嵌套对象
+const user = {
+    name: '张三',
+    address: {
+        city: '北京',
+        district: '朝阳区'
+    }
+};
+
+// 深层不可变更新
+const updatedUser = {
+    ...user,
+    address: {
+        ...user.address,
+        district: '海淀区'
+    }
+};
+
+console.log(user.address.district); // 朝阳区
+console.log(updatedUser.address.district); // 海淀区</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>函数组合</h3>
+            <p>
+              <strong>用途：</strong>
+              >函数组合是将多个函数组合成一个新函数的过程。它允许我们将复杂的操作分解为简单的步骤，然后组合它们。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>数据处理管道</li>
+              <li>复杂逻辑分解</li>
+              <li>代码复用</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 函数组合：从右到左
+function compose(...functions) {
+    return function(input) {
+        return functions.reduceRight((acc, fn) => fn(acc), input);
+    };
+}
+
+// 函数管道：从左到右
+function pipe(...functions) {
+    return function(input) {
+        return functions.reduce((acc, fn) => fn(acc), input);
+    };
+}
+
+// 示例函数
+function addOne(x) {
+    return x + 1;
+}
+
+function multiplyByTwo(x) {
+    return x * 2;
+}
+
+function subtractThree(x) {
+    return x - 3;
+}
+
+// 使用compose（从右到左：addOne -> multiplyByTwo -> subtractThree）
+const composed = compose(subtractThree, multiplyByTwo, addOne);
+console.log(composed(5)); // ((5 + 1) * 2) - 3 = 9
+
+// 使用pipe（从左到右：addOne -> multiplyByTwo -> subtractThree）
+const piped = pipe(addOne, multiplyByTwo, subtractThree);
+console.log(piped(5)); // ((5 + 1) * 2) - 3 = 9
+
+// 实际应用示例
+const users = [
+    { name: '张三', age: 20, active: true },
+    { name: '李四', age: 25, active: false },
+    { name: '王五', age: 18, active: true },
+    { name: '赵六', age: 30, active: true }
+];
+
+// 组合函数处理数据
+const getActiveUsers = users => users.filter(user => user.active);
+const getNames = users => users.map(user => user.name);
+const capitalizeNames = names => names.map(name => 
+    name.charAt(0).toUpperCase() + name.slice(1)
+);
+
+const processUsers = pipe(
+    getActiveUsers,
+    getNames,
+    capitalizeNames
+);
+
+console.log(processUsers(users)); // ['张三', '王五', '赵六']</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>柯里化</h3>
+            <p>
+              <strong>用途：</strong>
+              >柯里化是将一个接受多个参数的函数转换为一系列接受单个参数的函数的过程。它允许我们创建更具复用性的函数。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>函数参数复用</li>
+              <li>部分应用</li>
+              <li>创建专用函数</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 基本柯里化
+function curry(fn) {
+    return function curried(...args) {
+        if (args.length >= fn.length) {
+            return fn.apply(this, args);
+        }
+        return function(...moreArgs) {
+            return curried.apply(this, args.concat(moreArgs));
+        };
+    };
+}
+
+// 示例函数
+function add(a, b, c) {
+    return a + b + c;
+}
+
+// 柯里化
+const curriedAdd = curry(add);
+
+// 使用方式
+console.log(curriedAdd(1)(2)(3)); // 6
+console.log(curriedAdd(1, 2)(3)); // 6
+console.log(curriedAdd(1)(2, 3)); // 6
+console.log(curriedAdd(1, 2, 3)); // 6
+
+// 实际应用
+function createGreeting(greeting, name) {
+    return `${greeting}, ${name}!`;
+}
+
+const curriedGreeting = curry(createGreeting);
+
+// 创建专用函数
+const sayHello = curriedGreeting('Hello');
+const sayHi = curriedGreeting('Hi');
+
+console.log(sayHello('张三')); // Hello, 张三!
+console.log(sayHi('李四')); // Hi, 李四!
+
+// 柯里化与高阶函数结合
+function filter(predicate) {
+    return function(array) {
+        return array.filter(predicate);
+    };
+}
+
+const isEven = num => num % 2 === 0;
+const isActive = user => user.active;
+
+const filterEven = filter(isEven);
+const filterActive = filter(isActive);
+
+console.log(filterEven([1, 2, 3, 4, 5])); // [2, 4]
+console.log(filterActive([
+    { name: '张三', active: true },
+    { name: '李四', active: false }
+])); // [{ name: '张三', active: true }]</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>递归</h3>
+            <p>
+              <strong>用途：</strong>
+              >递归是指函数调用自身的过程。在函数式编程中，递归是一种常用的控制流技术，特别是在处理树形结构和分治算法时。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>树结构遍历</li>
+              <li>分治算法</li>
+              <li>阶乘计算</li>
+              <li>Fibonacci数列</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 阶乘
+function factorial(n) {
+    if (n <= 1) {
+        return 1;
+    }
+    return n * factorial(n - 1);
+}
+
+console.log(factorial(5)); // 120
+
+// Fibonacci数列
+function fibonacci(n) {
+    if (n <= 1) {
+        return n;
+    }
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+console.log(fibonacci(6)); // 8
+
+// 深度遍历树结构
+const tree = {
+    value: 1,
+    children: [
+        {
+            value: 2,
+            children: [
+                { value: 4 },
+                { value: 5 }
+            ]
+        },
+        {
+            value: 3,
+            children: [
+                { value: 6 },
+                { value: 7 }
+            ]
+        }
+    ]
+};
+
+function traverseTree(node, callback) {
+    callback(node.value);
+    if (node.children) {
+        node.children.forEach(child => traverseTree(child, callback));
+    }
+}
+
+const values = [];
+traverseTree(tree, value => values.push(value));
+console.log(values); // [1, 2, 4, 5, 3, 6, 7]
+
+// 尾递归优化（在支持的环境中）
+function factorialTailRecursive(n, accumulator = 1) {
+    if (n <= 1) {
+        return accumulator;
+    }
+    return factorialTailRecursive(n - 1, n * accumulator);
+}
+
+console.log(factorialTailRecursive(5)); // 120</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>函数式编程实践</h3>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 数据处理示例
+const data = [
+    { id: 1, name: '张三', age: 20, score: 85 },
+    { id: 2, name: '李四', age: 25, score: 90 },
+    { id: 3, name: '王五', age: 18, score: 75 },
+    { id: 4, name: '赵六', age: 30, score: 95 },
+    { id: 5, name: '钱七', age: 22, score: 80 }
+];
+
+// 函数式数据处理
+const processData = pipe(
+    // 过滤年龄大于等于20的
+    data => data.filter(item => item.age >= 20),
+    // 按分数降序排序
+    data => data.sort((a, b) => b.score - a.score),
+    // 提取姓名和分数
+    data => data.map(({ name, score }) => ({ name, score })),
+    // 添加等级
+    data => data.map(item => ({
+        ...item,
+        grade: item.score >= 90 ? 'A' : item.score >= 80 ? 'B' : 'C'
+    }))
+);
+
+console.log(processData(data));
+/* 输出:
+[
+  { name: '赵六', score: 95, grade: 'A' },
+  { name: '李四', score: 90, grade: 'A' },
+  { name: '张三', score: 85, grade: 'B' },
+  { name: '钱七', score: 80, grade: 'B' }
+]
+*/
+
+// 函数式工具函数
+const pipeWithLog = (...fns) => {
+    return function(input) {
+        return fns.reduce((acc, fn, index) => {
+            const result = fn(acc);
+            console.log(`步骤 ${index + 1}:`, result);
+            return result;
+        }, input);
+    };
+};
+
+// 使用带日志的管道
+const processDataWithLog = pipeWithLog(
+    data => data.filter(item => item.age >= 20),
+    data => data.sort((a, b) => b.score - a.score),
+    data => data.map(({ name, score }) => ({ name, score }))
+);
+
+// processDataWithLog(data);</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>函数式编程最佳实践</h3>
+            <ul>
+              <li>优先使用纯函数</li>
+              <li>避免修改状态，使用不可变性</li>
+              <li>使用高阶函数抽象重复逻辑</li>
+              <li>通过函数组合构建复杂逻辑</li>
+              <li>使用柯里化创建专用函数</li>
+              <li>合理使用递归处理复杂数据结构</li>
+              <li>结合ES6+特性（箭头函数、解构等）</li>
+              <li>使用函数式库（如Ramda、Lodash/fp）</li>
+            </ul>
+            <button class="button" onclick="testFunctional()">
+              测试函数式编程
+            </button>
+            <div class="result" id="functional-result"></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- 底部 -->
+      <footer>
+        <p>&copy; 2026 JavaScript高级学习</p>
+      </footer>
+    </div>
+
+    <script>
+      // 复制代码功能
+      function copyCode(button) {
+        const codeBlock = button.nextElementSibling
+        const code = codeBlock.textContent
+        navigator.clipboard.writeText(code).then(() => {
+          button.textContent = '已复制'
+          setTimeout(() => {
+            button.textContent = '复制'
+          }, 2000)
+        })
+      }
+
+      // 函数式编程测试
+      function testFunctional() {
+        // 纯函数
+        function add(a, b) {
+          return a + b
+        }
+
+        // 高阶函数
+        function multiplyBy(factor) {
+          return function (number) {
+            return number * factor
+          }
+        }
+
+        const multiplyByTwo = multiplyBy(2)
+
+        // map
+        const numbers = [1, 2, 3, 4, 5]
+        const doubled = numbers.map((num) => num * 2)
+
+        // filter
+        const evenNumbers = numbers.filter((num) => num % 2 === 0)
+
+        // reduce
+        const sum = numbers.reduce(
+          (accumulator, current) => accumulator + current,
+          0
+        )
+
+        // 函数组合
+        function compose(...functions) {
+          return function (input) {
+            return functions.reduceRight((acc, fn) => fn(acc), input)
+          }
+        }
+
+        function addOne(x) {
+          return x + 1
+        }
+
+        function multiplyByThree(x) {
+          return x * 3
+        }
+
+        const addOneThenMultiplyByThree = compose(multiplyByThree, addOne)
+
+        let result = `
+                纯函数 add(5, 3) = ${add(5, 3)}<br>
+                高阶函数 multiplyByTwo(5) = ${multiplyByTwo(5)}<br>
+                map 翻倍: ${doubled}<br>
+                filter 偶数: ${evenNumbers}<br>
+                reduce 求和: ${sum}<br>
+                函数组合 addOneThenMultiplyByThree(5) = ${addOneThenMultiplyByThree(5)}
+            `
+        document.getElementById('functional-result').innerHTML = result
+      }
+    </script>
+  </body>
+</html>

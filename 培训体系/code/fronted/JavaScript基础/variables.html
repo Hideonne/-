@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>变量与数据类型 - JavaScript基础学习</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        margin: 20px;
+        background-color: #f5f5f5;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background-color: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        color: #333;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      h2 {
+        color: #555;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+        margin-top: 30px;
+        margin-bottom: 20px;
+      }
+      h3 {
+        color: #666;
+        margin-top: 15px;
+        margin-bottom: 10px;
+      }
+      p {
+        margin: 10px 0;
+      }
+      .example {
+        background-color: #f9f9f9;
+        padding: 15px;
+        border-radius: 5px;
+        margin: 10px 0;
+        border-left: 4px solid #3498db;
+      }
+      code {
+        font-family: 'Courier New', Courier, monospace;
+        background-color: #f4f4f4;
+        padding: 2px 5px;
+        border-radius: 3px;
+      }
+      pre {
+        background-color: #f4f4f4;
+        padding: 10px;
+        border-radius: 5px;
+        overflow-x: auto;
+      }
+      .button {
+        background-color: #3498db;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin: 5px;
+      }
+      .button:hover {
+        background-color: #2980b9;
+      }
+      .result {
+        background-color: #e8f4f8;
+        padding: 10px;
+        border-radius: 5px;
+        margin: 10px 0;
+        border: 1px solid #b3d9e6;
+      }
+      ul {
+        margin-left: 20px;
+      }
+      li {
+        margin: 5px 0;
+      }
+      .nav {
+        background-color: #333;
+        color: white;
+        padding: 10px;
+        border-radius: 5px;
+        margin: 10px 0;
+      }
+      .nav a {
+        color: white;
+        text-decoration: none;
+        margin: 0 10px;
+        padding: 5px 10px;
+        border-radius: 3px;
+        transition: background-color 0.3s;
+      }
+      .nav a:hover {
+        background-color: #555;
+      }
+      footer {
+        text-align: center;
+        margin-top: 20px;
+        padding: 10px;
+        background-color: #f2f2f2;
+        border-radius: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- 头部 -->
+      <header>
+        <h1>JavaScript基础学习</h1>
+        <p>
+          本页面展示了JavaScript的变量与数据类型、运算符与表达式、控制流、函数、对象与数组、DOM操作、事件处理等核心知识点
+        </p>
+      </header>
+
+      <!-- 导航 -->
+      <nav class="nav">
+        <a href="index.html">首页</a>
+        <a href="variables.html">变量与数据类型</a>
+        <a href="operators.html">运算符与表达式</a>
+        <a href="control-flow.html">控制流</a>
+        <a href="functions.html">函数</a>
+        <a href="objects-arrays.html">对象与数组</a>
+        <a href="dom.html">DOM操作</a>
+        <a href="events.html">事件处理</a>
+        <a href="built-in.html">内置对象</a>
+      </nav>
+
+      <!-- 主要内容 -->
+      <main>
+        <!-- 变量与数据类型 -->
+        <section id="variables">
+          <h2>1. 变量与数据类型</h2>
+
+          <div class="example">
+            <h3>变量声明</h3>
+            <p>在JavaScript中，有三种声明变量的方式：var、let和const。</p>
+            <div class="code-block">
+              <pre><code>// var 声明（ES5及以前）
+var name = "张三"; // 函数作用域
+
+// let 声明（ES6+）
+let age = 20; // 块级作用域
+
+// const 声明（ES6+）
+const pi = 3.14; // 块级作用域，不可修改
+
+// 变量声明提升
+console.log(hoistedVar); // undefined（变量提升）
+var hoistedVar = "提升的变量";
+
+// let 和 const 不会提升
+// console.log(hoistedLet); // 错误：hoistedLet is not defined
+let hoistedLet = "不会提升的变量";</code></pre>
+            </div>
+            <p><strong>使用建议：</strong></p>
+            <ul>
+              <li>
+                优先使用 <code>const</code> 声明常量，提高代码可读性和可维护性
+              </li>
+              <li>当变量需要重新赋值时使用 <code>let</code></li>
+              <li>
+                尽量避免使用 <code>var</code>，因为它可能导致变量作用域混乱
+              </li>
+            </ul>
+          </div>
+
+          <div class="example">
+            <h3>数据类型</h3>
+            <p>JavaScript有7种基本数据类型和1种复杂数据类型。</p>
+            <div class="code-block">
+              <pre><code>// 基本数据类型
+let str = "Hello";
+// 字符串类型，用于表示文本
+
+let num = 123;
+// 数字类型，包括整数和浮点数
+
+let bool = true;
+// 布尔类型，值为 true 或 false
+
+let undef = undefined;
+// 未定义类型，表示变量已声明但未赋值
+
+let nul = null;
+// 空类型，表示变量故意设置为空值
+
+let sym = Symbol("unique");
+// 符号类型，用于创建唯一标识符
+
+let bigInt = 9007199254740991n;
+// 大整数类型，用于表示超出Number范围的整数
+
+// 复杂数据类型
+let obj = { name: "张三", age: 20 };
+// 对象类型，用于存储键值对
+
+let arr = [1, 2, 3, 4, 5];
+// 数组类型，用于存储有序集合
+
+let func = function() { return "Hello"; };
+// 函数类型，用于封装可执行代码</code></pre>
+            </div>
+            <p><strong>类型检查：</strong></p>
+            <div class="code-block">
+              <pre><code>console.log(typeof str); // string
+console.log(typeof num); // number
+console.log(typeof bool); // boolean
+console.log(typeof undef); // undefined
+console.log(typeof nul); // object（历史遗留问题）
+console.log(typeof sym); // symbol
+console.log(typeof bigInt); // bigint
+console.log(typeof obj); // object
+console.log(typeof arr); // object
+console.log(typeof func); // function
+
+// 检查数组类型
+console.log(Array.isArray(arr)); // true
+
+// 检查null
+console.log(nul === null); // true</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>类型转换</h3>
+            <p>JavaScript是弱类型语言，会自动进行类型转换。</p>
+            <div class="code-block">
+              <pre><code>// 隐式类型转换
+let num = 123;
+let str = "456";
+let result = num + str; // "123456"（数字转换为字符串）
+
+let bool = true;
+let numFromBool = bool + 0; // 1（布尔值转换为数字）
+
+let strFromNum = 123 + "";
+// "123"（数字转换为字符串）
+
+// 显式类型转换
+let numStr = "123";
+let num1 = parseInt(numStr); // 123（字符串转换为整数）
+let num2 = parseFloat("123.45"); // 123.45（字符串转换为浮点数）
+let boolFromNum = Boolean(1); // true（数字转换为布尔值）
+let strFromBool = String(true); // "true"（布尔值转换为字符串）</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>实际应用场景</h3>
+            <div class="code-block">
+              <pre><code>// 场景1：用户信息存储
+const user = {
+    name: "张三",
+    age: 20,
+    isActive: true,
+    hobbies: ["阅读", "旅行", "编程"],
+    address: {
+        city: "北京",
+        district: "朝阳区"
+    }
+};
+
+// 场景2：计算购物车总价
+function calculateTotal(products) {
+    return products.reduce((total, product) => {
+        return total + product.price * product.quantity;
+    }, 0);
+}
+
+const cart = [
+    { name: "手机", price: 5999, quantity: 1 },
+    { name: "耳机", price: 199, quantity: 2 }
+];
+
+const total = calculateTotal(cart);
+console.log(`购物车总价：${total}元`);
+
+// 场景3：表单验证
+function validateForm(name, email, age) {
+    const errors = [];
+    
+    if (!name || typeof name !== "string" || name.trim() === "") {
+        errors.push("姓名不能为空");
+    }
+    
+    if (!email || typeof email !== "string" || !email.includes("@")) {
+        errors.push("请输入有效的邮箱地址");
+    }
+    
+    if (!age || typeof age !== "number" || age < 18) {
+        errors.push("年龄必须大于等于18岁");
+    }
+    
+    return errors;
+}
+
+const formErrors = validateForm("李四", "lisi@example.com", 20);
+if (formErrors.length === 0) {
+    console.log("表单验证通过");
+} else {
+    console.log("表单验证失败：", formErrors);
+}</code></pre>
+            </div>
+            <button class="button" onclick="testVariables()">
+              测试变量与数据类型
+            </button>
+            <div class="result" id="variables-result"></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- 底部 -->
+      <footer>
+        <p>&copy; 2026 JavaScript基础学习</p>
+      </footer>
+    </div>
+
+    <script>
+      // 变量与数据类型测试
+      function testVariables() {
+        // 变量声明
+        var name = '张三'
+        let age = 20
+        const pi = 3.14
+
+        // 数据类型
+        let str = 'Hello'
+        let num = 123
+        let bool = true
+        let undef = undefined
+        let nul = null
+        let sym = Symbol('unique')
+        let bigInt = 9007199254740991n
+        let obj = { name: '张三', age: 20 }
+        let arr = [1, 2, 3, 4, 5]
+        let func = function () {
+          return 'Hello'
+        }
+
+        // 类型转换
+        let numStr = '123'
+        let numFromStr = parseInt(numStr)
+        let boolFromNum = Boolean(1)
+        let strFromNum = 123 + ''
+
+        // 实际应用场景
+        const user = {
+          name: '张三',
+          age: 20,
+          isActive: true,
+          hobbies: ['阅读', '旅行', '编程']
+        }
+
+        function calculateTotal(products) {
+          return products.reduce((total, product) => {
+            return total + product.price * product.quantity
+          }, 0)
+        }
+
+        const cart = [
+          { name: '手机', price: 5999, quantity: 1 },
+          { name: '耳机', price: 199, quantity: 2 }
+        ]
+
+        const total = calculateTotal(cart)
+
+        // 类型检查
+        let result = `
+                <h4>变量声明：</h4>
+                var name: ${name} (函数作用域)<br>
+                let age: ${age} (块级作用域)<br>
+                const pi: ${pi} (块级作用域，不可修改)<br>
+                
+                <h4>数据类型：</h4>
+                字符串 str: ${str} (类型: ${typeof str})<br>
+                数字 num: ${num} (类型: ${typeof num})<br>
+                布尔值 bool: ${bool} (类型: ${typeof bool})<br>
+                未定义 undef: ${undef} (类型: ${typeof undef})<br>
+                空值 nul: ${nul} (类型: ${typeof nul})<br>
+                符号 sym: ${sym.toString()} (类型: ${typeof sym})<br>
+                大整数 bigInt: ${bigInt} (类型: ${typeof bigInt})<br>
+                对象 obj: ${JSON.stringify(obj)} (类型: ${typeof obj})<br>
+                数组 arr: ${arr} (类型: ${typeof arr}, 是数组: ${Array.isArray(arr)})<br>
+                函数 func: ${typeof func}<br>
+                
+                <h4>类型转换：</h4>
+                字符串转数字: parseInt('123') = ${numFromStr}<br>
+                数字转布尔值: Boolean(1) = ${boolFromNum}<br>
+                数字转字符串: 123 + '' = ${strFromNum}<br>
+                
+                <h4>实际应用场景：</h4>
+                用户信息: ${JSON.stringify(user)}<br>
+                购物车总价: ${total}元
+            `
+        document.getElementById('variables-result').innerHTML = result
+      }
+    </script>
+  </body>
+</html>

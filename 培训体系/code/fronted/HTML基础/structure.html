@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTML基本结构</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f5f5f5;
+      }
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: white;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+      header {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+      h1 {
+        color: #333;
+      }
+      .nav {
+        background-color: #333;
+        overflow: hidden;
+        margin-bottom: 30px;
+      }
+      .nav a {
+        float: left;
+        display: block;
+        color: white;
+        text-align: center;
+        padding: 14px 16px;
+        text-decoration: none;
+      }
+      .nav a:hover {
+        background-color: #ddd;
+        color: black;
+      }
+      section {
+        margin-bottom: 40px;
+      }
+      h2 {
+        color: #333;
+        border-bottom: 2px solid #333;
+        padding-bottom: 10px;
+      }
+      h3 {
+        color: #555;
+        margin-top: 20px;
+      }
+      h4 {
+        color: #666;
+        margin-top: 15px;
+      }
+      p {
+        line-height: 1.6;
+        color: #333;
+      }
+      pre {
+        background-color: #f4f4f4;
+        padding: 15px;
+        border-radius: 5px;
+        overflow-x: auto;
+      }
+      code {
+        font-family: 'Courier New', Courier, monospace;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+      }
+      th, td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+      }
+      th {
+        background-color: #f2f2f2;
+      }
+      tr:nth-child(even) {
+        background-color: #f9f9f9;
+      }
+      .example {
+        background-color: #f9f9f9;
+        padding: 20px;
+        border-radius: 5px;
+        margin-top: 15px;
+      }
+      ul {
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- 头部 -->
+      <header>
+        <h1>HTML基础学习</h1>
+        <p>
+          本页面展示了HTML的基本结构、语义化标签、表单元素、多媒体元素等核心知识点
+        </p>
+      </header>
+
+      <!-- 导航 -->
+      <nav class="nav">
+        <a href="structure.html">HTML基本结构</a>
+        <a href="elements.html">常用HTML元素</a>
+        <a href="entities.html">HTML实体</a>
+        <a href="semantic.html">语义化标签</a>
+        <a href="table.html">表格元素</a>
+        <a href="form.html">表单元素</a>
+        <a href="media.html">多媒体元素</a>
+        <a href="link.html">链接与导航</a>
+        <a href="list.html">列表</a>
+        <a href="html5.html">HTML5新特性</a>
+      </nav>
+
+      <!-- 主要内容 -->
+      <main>
+        <!-- HTML基本结构 -->
+        <section id="structure">
+          <h2>1. HTML基本结构</h2>
+          <div class="example">
+            <h3>基本结构示例</h3>
+            <pre><code>&lt;!DOCTYPE html&gt; <!-- 声明文档类型为HTML5 -->
+&lt;html lang="zh-CN"&gt; <!-- 根元素，lang属性指定页面语言为中文 -->
+&lt;head&gt; <!-- 头部信息，包含元数据 -->
+    &lt;meta charset="UTF-8"&gt; <!-- 设置页面字符编码为UTF-8 -->
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt; <!-- 设置视口，确保响应式设计正常工作 -->
+    &lt;title&gt;页面标题&lt;/title&gt; <!-- 设置页面标题，显示在浏览器标签栏 -->
+&lt;/head&gt; <!-- 头部信息结束 -->
+&lt;body&gt; <!-- 页面主体内容 -->
+    &lt;!-- 页面内容 <!-- 注释，实际开发中这里会放置页面的具体内容 -->
+&lt;/body&gt; <!-- 页面主体内容结束 -->
+&lt;/html&gt; <!-- HTML文档结束 --></code></pre>
+
+            <h3>常用meta标签</h3>
+            <table border>
+              <thead>
+                <tr>
+                  <th>标签</th>
+                  <th>属性</th>
+                  <th>值</th>
+                  <th>描述</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>&lt;meta&gt;</td>
+                  <td>charset</td>
+                  <td>UTF-8</td>
+                  <td>设置页面字符编码，确保页面能正确显示各种字符</td>
+                </tr>
+                <tr>
+                  <td>&lt;meta&gt;</td>
+                  <td>name="viewport"</td>
+                  <td>width=device-width, initial-scale=1.0</td>
+                  <td>设置视口，确保响应式设计在不同设备上正常工作</td>
+                </tr>
+                <tr>
+                  <td>&lt;meta&gt;</td>
+                  <td>name="description"</td>
+                  <td>页面描述内容</td>
+                  <td>提供页面的简短描述，用于搜索引擎结果</td>
+                </tr>
+                <tr>
+                  <td>&lt;meta&gt;</td>
+                  <td>name="keywords"</td>
+                  <td>关键词1, 关键词2, 关键词3</td>
+                  <td>提供页面的关键词，用于搜索引擎优化</td>
+                </tr>
+                <tr>
+                  <td>&lt;meta&gt;</td>
+                  <td>name="author"</td>
+                  <td>作者名称</td>
+                  <td>指定页面的作者</td>
+                </tr>
+                <tr>
+                  <td>&lt;meta&gt;</td>
+                  <td>name="robots"</td>
+                  <td>index, follow</td>
+                  <td>告诉搜索引擎如何索引和跟踪页面链接</td>
+                </tr>
+                <tr>
+                  <td>&lt;meta&gt;</td>
+                  <td>http-equiv="X-UA-Compatible"</td>
+                  <td>IE=edge</td>
+                  <td>指定IE浏览器使用最新版本渲染页面</td>
+                </tr>
+                <tr>
+                  <td>&lt;meta&gt;</td>
+                  <td>http-equiv="refresh"</td>
+                  <td>30; url=https://example.com</td>
+                  <td>设置页面自动刷新或重定向</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <!-- 底部 -->
+      <footer>
+        <p>&copy; 2026 HTML基础学习</p>
+      </footer>
+    </div>
+  </body>
+</html>

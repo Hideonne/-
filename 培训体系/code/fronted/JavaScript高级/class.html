@@ -1,0 +1,901 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Class类 - JavaScript高级学习</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        margin: 20px;
+        background-color: #f5f5f5;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background-color: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        color: #333;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      h2 {
+        color: #555;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+        margin-top: 30px;
+        margin-bottom: 20px;
+      }
+      h3 {
+        color: #666;
+        margin-top: 15px;
+        margin-bottom: 10px;
+      }
+      p {
+        margin: 10px 0;
+      }
+      .example {
+        background-color: #f9f9f9;
+        padding: 15px;
+        border-radius: 5px;
+        margin: 10px 0;
+        border-left: 4px solid #3498db;
+      }
+      code {
+        font-family: 'Courier New', Courier, monospace;
+        background-color: #f4f4f4;
+        padding: 2px 5px;
+        border-radius: 3px;
+      }
+      pre {
+        background-color: #f4f4f4;
+        padding: 10px;
+        border-radius: 5px;
+        overflow-x: auto;
+      }
+      .button {
+        background-color: #3498db;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin: 5px;
+      }
+      .button:hover {
+        background-color: #2980b9;
+      }
+      .result {
+        background-color: #e8f4f8;
+        padding: 10px;
+        border-radius: 5px;
+        margin: 10px 0;
+        border: 1px solid #b3d9e6;
+      }
+      ul {
+        margin-left: 20px;
+      }
+      li {
+        margin: 5px 0;
+      }
+      .nav {
+        background-color: #333;
+        color: white;
+        padding: 10px;
+        border-radius: 5px;
+        margin: 10px 0;
+      }
+      .nav a {
+        color: white;
+        text-decoration: none;
+        margin: 0 10px;
+        padding: 5px 10px;
+        border-radius: 3px;
+        transition: background-color 0.3s;
+      }
+      .nav a:hover {
+        background-color: #555;
+      }
+      footer {
+        text-align: center;
+        margin-top: 20px;
+        padding: 10px;
+        background-color: #f2f2f2;
+        border-radius: 5px;
+      }
+      .code-block {
+        position: relative;
+        margin: 10px 0;
+      }
+      .copy-btn {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        padding: 3px 8px;
+        font-size: 12px;
+        background-color: #ddd;
+        border: none;
+        border-radius: 3px;
+        cursor: pointer;
+      }
+      .copy-btn:hover {
+        background-color: #ccc;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- 头部 -->
+      <header>
+        <h1>JavaScript高级学习</h1>
+        <p>
+          本页面展示了JavaScript的ES6+特性、异步编程、闭包与作用域、原型链与继承、设计模式、函数式编程、错误处理、模块化、Class类等高级知识点
+        </p>
+      </header>
+
+      <!-- 导航 -->
+      <nav class="nav">
+        <a href="index.html">首页</a>
+        <a href="es6.html">ES6+特性</a>
+        <a href="async.html">异步编程</a>
+        <a href="closure.html">闭包与作用域</a>
+        <a href="prototype.html">原型链与继承</a>
+        <a href="class.html">Class类</a>
+        <a href="design-patterns.html">设计模式</a>
+        <a href="functional.html">函数式编程</a>
+        <a href="error-handling.html">错误处理</a>
+        <a href="modular.html">模块化</a>
+      </nav>
+
+      <!-- 主要内容 -->
+      <main>
+        <!-- Class类 -->
+        <section id="class">
+          <h2>9. Class类</h2>
+          
+          <div class="example">
+            <h3>Class类基础</h3>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 基本Class定义
+class Person {
+    // 构造函数
+    constructor(name, age) {
+        this.name = name;
+        this.age = age;
+    }
+    
+    // 实例方法
+    sayHello() {
+        return `Hello, my name is ${this.name}`;
+    }
+    
+    // 静态方法
+    static createPerson(name, age) {
+        return new Person(name, age);
+    }
+    
+    // getter
+    get fullInfo() {
+        return `${this.name}, ${this.age}岁`;
+    }
+    
+    // setter
+    set fullInfo(info) {
+        const [name, age] = info.split(', ');
+        this.name = name;
+        this.age = parseInt(age);
+    }
+}
+
+// 创建实例
+const person1 = new Person("张三", 20);
+console.log(person1.sayHello()); // Hello, my name is 张三
+console.log(person1.fullInfo); // 张三, 20岁
+
+// 使用静态方法
+const person2 = Person.createPerson("李四", 18);
+console.log(person2.fullInfo); // 李四, 18岁
+
+// 使用setter
+person1.fullInfo = "王五, 25";
+console.log(person1.fullInfo); // 王五, 25岁</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>Class继承</h3>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 父类
+class Animal {
+    constructor(name) {
+        this.name = name;
+    }
+    
+    speak() {
+        return `${this.name} makes a sound`;
+    }
+    
+    // 静态方法
+    static createAnimal(name) {
+        return new Animal(name);
+    }
+}
+
+// 子类继承父类
+class Dog extends Animal {
+    constructor(name, breed) {
+        super(name); // 调用父类构造函数
+        this.breed = breed;
+    }
+    
+    // 重写父类方法
+    speak() {
+        return `${this.name} barks`;
+    }
+    
+    // 子类特有方法
+    fetch() {
+        return `${this.name} fetches the ball`;
+    }
+    
+    // 重写静态方法
+    static createAnimal(name, breed) {
+        return new Dog(name, breed);
+    }
+}
+
+const dog = new Dog("Buddy", "Labrador");
+console.log(dog.speak()); // Buddy barks
+console.log(dog.fetch()); // Buddy fetches the ball
+
+// 使用静态方法
+const cat = Animal.createAnimal("Whiskers");
+console.log(cat.speak()); // Whiskers makes a sound
+
+const goldenRetriever = Dog.createAnimal("Max", "Golden Retriever");
+console.log(goldenRetriever.speak()); // Max barks</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>Class私有属性和方法</h3>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 私有属性和方法（使用#前缀）
+class Counter {
+    // 私有属性
+    #count = 0;
+    
+    // 公共方法
+    increment() {
+        this.#count++;
+        return this.#count;
+    }
+    
+    decrement() {
+        this.#count--;
+        return this.#count;
+    }
+    
+    getCount() {
+        return this.#count;
+    }
+    
+    // 私有方法
+    #reset() {
+        this.#count = 0;
+    }
+    
+    resetCount() {
+        this.#reset();
+        return this.#count;
+    }
+}
+
+const counter = new Counter();
+counter.increment();
+counter.increment();
+console.log(counter.getCount()); // 2
+console.log(counter.resetCount()); // 0
+// console.log(counter.#count); // 错误：私有属性不能在类外部访问
+// counter.#reset(); // 错误：私有方法不能在类外部调用</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>Class静态属性和静态块</h3>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>class MathUtils {
+    // 静态属性
+    static PI = 3.14159;
+    static E = 2.71828;
+    static maxValue = Number.MAX_VALUE;
+    
+    // 静态块（ES2022+）
+    static {
+        console.log('MathUtils类被初始化');
+        // 可以在这里进行复杂的静态初始化
+        this.version = '1.0.0';
+    }
+    
+    // 静态方法
+    static add(a, b) {
+        return a + b;
+    }
+    
+    static multiply(a, b) {
+        return a * b;
+    }
+    
+    static calculateCircleArea(radius) {
+        return this.PI * radius * radius;
+    }
+}
+
+console.log(MathUtils.PI); // 3.14159
+console.log(MathUtils.add(5, 3)); // 8
+console.log(MathUtils.calculateCircleArea(5)); // 78.53975
+console.log(MathUtils.version); // 1.0.0
+
+// 静态属性的继承
+class AdvancedMath extends MathUtils {
+    static LOG2E = Math.log2(Math.E);
+    
+    static calculateSphereVolume(radius) {
+        return (4/3) * this.PI * radius * radius * radius;
+    }
+}
+
+console.log(AdvancedMath.PI); // 继承自MathUtils
+console.log(AdvancedMath.calculateSphereVolume(5)); // 523.59875</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>类表达式</h3>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 命名类表达式
+const Person = class PersonClass {
+    constructor(name) {
+        this.name = name;
+    }
+    
+    sayHello() {
+        return `Hello, my name is ${this.name}`;
+    }
+};
+
+// 匿名类表达式
+const Animal = class {
+    constructor(name) {
+        this.name = name;
+    }
+    
+    speak() {
+        return `${this.name} makes a sound`;
+    }
+};
+
+// 立即执行的类表达式
+const singleton = new (class {
+    constructor() {
+        this.instanceId = Math.random();
+    }
+    
+    getInstanceId() {
+        return this.instanceId;
+    }
+})();
+
+console.log(singleton.getInstanceId()); // 随机ID</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>实例初始化</h3>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 实例属性初始化（ES2022+）
+class Person {
+    // 实例属性初始化
+    name = 'Unknown';
+    age = 0;
+    hobbies = [];
+    
+    constructor(name, age) {
+        if (name) this.name = name;
+        if (age) this.age = age;
+    }
+    
+    addHobby(hobby) {
+        this.hobbies.push(hobby);
+        return this.hobbies;
+    }
+}
+
+const person = new Person('张三', 20);
+console.log(person.name); // 张三
+console.log(person.age); // 20
+console.log(person.hobbies); // []
+person.addHobby('读书');
+person.addHobby('游泳');
+console.log(person.hobbies); // ['读书', '游泳']
+
+// 带表达式的实例属性
+class Circle {
+    radius = 1;
+    area = Math.PI * this.radius * this.radius;
+    
+    constructor(radius) {
+        if (radius) {
+            this.radius = radius;
+            this.area = Math.PI * radius * radius;
+        }
+    }
+}
+
+const circle = new Circle(5);
+console.log(circle.radius); // 5
+console.log(circle.area); // 78.53981633974483</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>抽象类和接口的模拟</h3>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 抽象类模拟
+class AbstractAnimal {
+    constructor(name) {
+        if (new.target === AbstractAnimal) {
+            throw new Error('抽象类不能直接实例化');
+        }
+        this.name = name;
+    }
+    
+    // 抽象方法（需要子类实现）
+    speak() {
+        throw new Error('子类必须实现speak方法');
+    }
+    
+    // 具体方法
+    eat() {
+        return `${this.name} is eating`;
+    }
+}
+
+// 接口模拟
+const AnimalInterface = {
+    speak: function() {},
+    eat: function() {}
+};
+
+// 实现抽象类
+class Dog extends AbstractAnimal {
+    speak() {
+        return `${this.name} barks`;
+    }
+}
+
+class Cat extends AbstractAnimal {
+    speak() {
+        return `${this.name} meows`;
+    }
+}
+
+const dog = new Dog('Buddy');
+console.log(dog.speak()); // Buddy barks
+console.log(dog.eat()); // Buddy is eating
+
+const cat = new Cat('Whiskers');
+console.log(cat.speak()); // Whiskers meows
+
+// 检查是否实现了接口
+function implementsInterface(obj, interfaceObj) {
+    for (const method in interfaceObj) {
+        if (typeof obj[method] !== 'function') {
+            return false;
+        }
+    }
+    return true;
+}
+
+console.log(implementsInterface(dog, AnimalInterface)); // true</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>Class的实际应用场景</h3>
+            
+            <h4>1. 面向对象编程</h4>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 应用示例：用户管理系统
+class User {
+    constructor(id, name, email) {
+        this.id = id;
+        this.name = name;
+        this.email = email;
+        this.createdAt = new Date();
+    }
+    
+    getInfo() {
+        return {
+            id: this.id,
+            name: this.name,
+            email: this.email,
+            createdAt: this.createdAt
+        };
+    }
+    
+    updateInfo(info) {
+        Object.assign(this, info);
+        return this;
+    }
+}
+
+class UserManager {
+    constructor() {
+        this.users = [];
+        this.nextId = 1;
+    }
+    
+    addUser(name, email) {
+        const user = new User(this.nextId++, name, email);
+        this.users.push(user);
+        return user;
+    }
+    
+    getUserById(id) {
+        return this.users.find(user => user.id === id);
+    }
+    
+    getAllUsers() {
+        return this.users;
+    }
+    
+    deleteUser(id) {
+        const index = this.users.findIndex(user => user.id === id);
+        if (index !== -1) {
+            return this.users.splice(index, 1)[0];
+        }
+        return null;
+    }
+}
+
+// 使用
+const userManager = new UserManager();
+userManager.addUser('张三', 'zhangsan@example.com');
+userManager.addUser('李四', 'lisi@example.com');
+console.log(userManager.getAllUsers());</code></pre>
+            </div>
+            
+            <h4>2. 组件化开发</h4>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 应用示例：UI组件
+class UIComponent {
+    constructor(element) {
+        this.element = element;
+        this.init();
+    }
+    
+    init() {
+        // 初始化逻辑
+    }
+    
+    render() {
+        // 渲染逻辑
+        throw new Error('子类必须实现render方法');
+    }
+    
+    update() {
+        // 更新逻辑
+    }
+}
+
+class Button extends UIComponent {
+    constructor(element, text) {
+        super(element);
+        this.text = text;
+    }
+    
+    render() {
+        this.element.textContent = this.text;
+        this.element.addEventListener('click', this.handleClick.bind(this));
+    }
+    
+    handleClick() {
+        console.log('Button clicked');
+        this.emit('click');
+    }
+    
+    emit(event) {
+        // 事件触发逻辑
+    }
+}
+
+// 使用
+const buttonElement = document.createElement('button');
+document.body.appendChild(buttonElement);
+const button = new Button(buttonElement, 'Click Me');
+button.render();</code></pre>
+            </div>
+            
+            <h4>3. 工具类</h4>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 应用示例：日期工具类
+class DateUtils {
+    static format(date, format = 'YYYY-MM-DD') {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        const hours = String(date.getHours()).padStart(2, '0');
+        const minutes = String(date.getMinutes()).padStart(2, '0');
+        const seconds = String(date.getSeconds()).padStart(2, '0');
+        
+        return format
+            .replace('YYYY', year)
+            .replace('MM', month)
+            .replace('DD', day)
+            .replace('HH', hours)
+            .replace('mm', minutes)
+            .replace('ss', seconds);
+    }
+    
+    static addDays(date, days) {
+        const result = new Date(date);
+        result.setDate(result.getDate() + days);
+        return result;
+    }
+    
+    static isToday(date) {
+        const today = new Date();
+        return date.getDate() === today.getDate() &&
+               date.getMonth() === today.getMonth() &&
+               date.getFullYear() === today.getFullYear();
+    }
+}
+
+// 使用
+const today = new Date();
+console.log(DateUtils.format(today)); // 2024-01-01
+console.log(DateUtils.format(today, 'YYYY-MM-DD HH:mm:ss')); // 2024-01-01 12:00:00
+console.log(DateUtils.isToday(today)); // true
+const tomorrow = DateUtils.addDays(today, 1);
+console.log(DateUtils.isToday(tomorrow)); // false</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>Class与原型继承的对比</h3>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 原型继承
+function PersonProto(name, age) {
+    this.name = name;
+    this.age = age;
+}
+
+PersonProto.prototype.sayHello = function() {
+    return `Hello, my name is ${this.name}`;
+};
+
+// Class继承
+class PersonClass {
+    constructor(name, age) {
+        this.name = name;
+        this.age = age;
+    }
+    
+    sayHello() {
+        return `Hello, my name is ${this.name}`;
+    }
+}
+
+// 使用对比
+const person1 = new PersonProto('张三', 20);
+const person2 = new PersonClass('李四', 22);
+
+console.log(person1.sayHello()); // Hello, my name is 张三
+console.log(person2.sayHello()); // Hello, my name is 李四
+
+// 本质上，Class是原型继承的语法糖
+console.log(typeof PersonClass); // function
+console.log(PersonClass.prototype); // 存在原型对象
+console.log(person2.__proto__ === PersonClass.prototype); // true</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>Class的最佳实践</h3>
+            <ul>
+              <li><strong>使用Class语法</strong>：对于需要面向对象编程的场景，优先使用Class语法，代码更清晰易读</li>
+              <li><strong>合理使用继承</strong>：避免过度继承，优先使用组合而非继承</li>
+              <li><strong>使用私有属性</strong>：对于内部状态，使用私有属性（#前缀）保护数据</li>
+              <li><strong>静态方法和属性</strong>：对于工具方法和常量，使用静态方法和属性</li>
+              <li><strong>getter和setter</strong>：对于需要计算的属性或需要验证的属性，使用getter和setter</li>
+              <li><strong>构造函数简化</strong>：使用实例属性初始化和默认参数简化构造函数</li>
+              <li><strong>错误处理</strong>：在构造函数和方法中添加适当的错误处理</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 最佳实践示例
+class User {
+    // 私有属性
+    #password;
+    
+    // 实例属性初始化
+    name = '';
+    email = '';
+    createdAt = new Date();
+    
+    // 构造函数
+    constructor(name, email, password) {
+        if (!name || !email || !password) {
+            throw new Error('Name, email, and password are required');
+        }
+        this.name = name;
+        this.email = email;
+        this.#password = password;
+    }
+    
+    // getter
+    get info() {
+        return {
+            name: this.name,
+            email: this.email,
+            createdAt: this.createdAt
+        };
+    }
+    
+    // 方法
+    updateProfile(updates) {
+        Object.assign(this, updates);
+        return this;
+    }
+    
+    // 静态方法
+    static validateEmail(email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+    }
+}
+
+// 使用
+if (User.validateEmail('user@example.com')) {
+    const user = new User('张三', 'user@example.com', 'password123');
+    console.log(user.info);
+    user.updateProfile({ name: '李四' });
+    console.log(user.info);
+}</code></pre>
+            </div>
+            <button class="button" onclick="testClass()">测试Class类</button>
+            <div class="result" id="class-result"></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- 底部 -->
+      <footer>
+        <p>&copy; 2026 JavaScript高级学习</p>
+      </footer>
+    </div>
+
+    <script>
+      // 复制代码功能
+      function copyCode(button) {
+        const codeBlock = button.nextElementSibling
+        const code = codeBlock.textContent
+        navigator.clipboard.writeText(code).then(() => {
+          button.textContent = '已复制'
+          setTimeout(() => {
+            button.textContent = '复制'
+          }, 2000)
+        })
+      }
+
+      // Class类测试
+      function testClass() {
+        // 基本Class定义
+        class Person {
+          constructor(name, age) {
+            this.name = name
+            this.age = age
+          }
+
+          sayHello() {
+            return `Hello, my name is ${this.name}`
+          }
+
+          static createPerson(name, age) {
+            return new Person(name, age)
+          }
+
+          get fullInfo() {
+            return `${this.name}, ${this.age}岁`
+          }
+
+          set fullInfo(info) {
+            const [name, age] = info.split(', ')
+            this.name = name
+            this.age = parseInt(age)
+          }
+        }
+
+        // 创建实例
+        const person1 = new Person('张三', 20)
+
+        // Class继承
+        class Animal {
+          constructor(name) {
+            this.name = name
+          }
+
+          speak() {
+            return `${this.name} makes a sound`
+          }
+        }
+
+        class Dog extends Animal {
+          constructor(name, breed) {
+            super(name)
+            this.breed = breed
+          }
+
+          speak() {
+            return `${this.name} barks`
+          }
+
+          fetch() {
+            return `${this.name} fetches the ball`
+          }
+        }
+
+        const dog = new Dog('Buddy', 'Labrador')
+
+        // 私有属性和方法
+        class Counter {
+          #count = 0
+
+          increment() {
+            this.#count++
+            return this.#count
+          }
+
+          getCount() {
+            return this.#count
+          }
+        }
+
+        const counter = new Counter()
+        counter.increment()
+        counter.increment()
+
+        let result = `
+                Person类：<br>
+                person1.sayHello(): ${person1.sayHello()}<br>
+                person1.fullInfo: ${person1.fullInfo}<br>
+                <br>
+                继承：<br>
+                dog.speak(): ${dog.speak()}<br>
+                dog.fetch(): ${dog.fetch()}<br>
+                <br>
+                私有属性：<br>
+                counter.getCount(): ${counter.getCount()}
+            `
+        document.getElementById('class-result').innerHTML = result
+      }
+    </script>
+  </body>
+</html>

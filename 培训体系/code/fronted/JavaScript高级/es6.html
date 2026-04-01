@@ -1,0 +1,1534 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ES6+特性 - JavaScript高级学习</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        margin: 20px;
+        background-color: #f5f5f5;
+      }
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background-color: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+      h1 {
+        color: #333;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      h2 {
+        color: #555;
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 10px;
+        margin-top: 30px;
+        margin-bottom: 20px;
+      }
+      h3 {
+        color: #666;
+        margin-top: 15px;
+        margin-bottom: 10px;
+      }
+      p {
+        margin: 10px 0;
+      }
+      .example {
+        background-color: #f9f9f9;
+        padding: 15px;
+        border-radius: 5px;
+        margin: 10px 0;
+        border-left: 4px solid #3498db;
+      }
+      code {
+        font-family: 'Courier New', Courier, monospace;
+        background-color: #f4f4f4;
+        padding: 2px 5px;
+        border-radius: 3px;
+      }
+      pre {
+        background-color: #f4f4f4;
+        padding: 10px;
+        border-radius: 5px;
+        overflow-x: auto;
+      }
+      .button {
+        background-color: #3498db;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        margin: 5px;
+      }
+      .button:hover {
+        background-color: #2980b9;
+      }
+      .result {
+        background-color: #e8f4f8;
+        padding: 10px;
+        border-radius: 5px;
+        margin: 10px 0;
+        border: 1px solid #b3d9e6;
+      }
+      ul {
+        margin-left: 20px;
+      }
+      li {
+        margin: 5px 0;
+      }
+      .nav {
+        background-color: #333;
+        color: white;
+        padding: 10px;
+        border-radius: 5px;
+        margin: 10px 0;
+      }
+      .nav a {
+        color: white;
+        text-decoration: none;
+        margin: 0 10px;
+        padding: 5px 10px;
+        border-radius: 3px;
+        transition: background-color 0.3s;
+      }
+      .nav a:hover {
+        background-color: #555;
+      }
+      footer {
+        text-align: center;
+        margin-top: 20px;
+        padding: 10px;
+        background-color: #f2f2f2;
+        border-radius: 5px;
+      }
+      .code-block {
+        position: relative;
+        margin: 10px 0;
+      }
+      .copy-btn {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        padding: 3px 8px;
+        font-size: 12px;
+        background-color: #ddd;
+        border: none;
+        border-radius: 3px;
+        cursor: pointer;
+      }
+      .copy-btn:hover {
+        background-color: #ccc;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- 头部 -->
+      <header>
+        <h1>JavaScript高级学习</h1>
+        <p>
+          本页面展示了JavaScript的ES6+特性、异步编程、闭包与作用域、原型链与继承、设计模式、函数式编程、错误处理、模块化等高级知识点
+        </p>
+      </header>
+
+      <!-- 导航 -->
+      <nav class="nav">
+        <a href="index.html">首页</a>
+        <a href="es6.html">ES6+特性</a>
+        <a href="async.html">异步编程</a>
+        <a href="closure.html">闭包与作用域</a>
+        <a href="prototype.html">原型链与继承</a>
+        <a href="class.html">Class类</a>
+        <a href="design-patterns.html">设计模式</a>
+        <a href="functional.html">函数式编程</a>
+        <a href="error-handling.html">错误处理</a>
+        <a href="modular.html">模块化</a>
+      </nav>
+
+      <!-- 主要内容 -->
+      <main>
+        <!-- ES6+特性 -->
+        <section id="es6">
+          <h2>1. ES6+特性</h2>
+
+          <div class="example">
+            <h3>箭头函数</h3>
+            <p>
+              <strong>用途：</strong
+              >箭头函数提供了更简洁的函数语法，特别适合作为回调函数使用，并且解决了传统函数中this指向的问题。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>作为数组方法的回调函数（如map、filter、forEach等）</li>
+              <li>作为setTimeout、setInterval的回调函数</li>
+              <li>简化短小的函数定义</li>
+              <li>避免this指向混乱的问题</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 基本箭头函数
+const add = (a, b) => a + b;
+
+// 单个参数可以省略括号
+const double = x => x * 2;
+
+// 多行函数体需要使用大括号和return
+const greet = name => {
+    return `Hello, ${name}!`;
+};
+
+// 箭头函数没有自己的this
+const obj = {
+    name: "张三",
+    sayHello: function() {
+        setTimeout(() => {
+            console.log(`Hello, ${this.name}!`); // 这里的this指向obj
+        }, 1000);
+    }
+};
+
+obj.sayHello(); // 输出: Hello, 张三!</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>解构赋值</h3>
+            <p>
+              <strong>用途：</strong
+              >解构赋值允许我们从对象或数组中提取值并赋给变量，使代码更加简洁易读。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>从API返回的对象中提取需要的属性</li>
+              <li>函数参数的结构化传递</li>
+              <li>交换变量值</li>
+              <li>从数组中提取特定位置的值</li>
+              <li>为变量设置默认值</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 对象解构
+const { name, age, gender = "未知" } = { name: "张三", age: 20 };
+console.log(name, age, gender); // 输出: 张三 20 未知
+
+// 数组解构
+const [first, second, ...rest] = [1, 2, 3, 4, 5];
+console.log(first, second, rest); // 输出: 1 2 [3, 4, 5]
+
+// 嵌套解构
+const { user: { name: userName, age: userAge } } = { user: { name: "李四", age: 22 } };
+console.log(userName, userAge); // 输出: 李四 22
+
+// 函数参数解构
+function printUser({ name, age }) {
+    console.log(`${name} is ${age} years old`);
+}
+
+printUser({ name: "王五", age: 25 }); // 输出: 王五 is 25 years old</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>模板字符串</h3>
+            <p>
+              <strong>用途：</strong
+              >模板字符串提供了更灵活的字符串拼接方式，支持多行字符串和表达式嵌入。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>构建包含变量的字符串（如用户欢迎信息、动态URL等）</li>
+              <li>生成HTML模板或代码片段</li>
+              <li>创建多行文本（如邮件模板、配置文件等）</li>
+              <li>在字符串中嵌入复杂表达式</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 基本模板字符串
+const name = "张三";
+const age = 20;
+const message = `Hello, ${name}! You are ${age} years old.`;
+console.log(message); // 输出: Hello, 张三! You are 20 years old.
+
+// 多行模板字符串
+const multiLine = `
+    This is a
+    multi-line
+    string
+`;
+console.log(multiLine);
+
+// 模板字符串中使用表达式
+const a = 10;
+const b = 5;
+const calculation = `${a} + ${b} = ${a + b}`;
+console.log(calculation); // 输出: 10 + 5 = 15</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>let/const</h3>
+            <p>
+              <strong>用途：</strong
+              >let和const提供了块级作用域的变量声明方式，解决了var变量的作用域问题，提高了代码的可维护性。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>
+                let：用于声明需要重新赋值的变量（如循环计数器、状态变量等）
+              </li>
+              <li>
+                const：用于声明不需要重新赋值的常量（如配置值、引用类型的变量等）
+              </li>
+              <li>在for循环中使用let避免变量提升导致的问题</li>
+              <li>在块级作用域中声明局部变量，避免全局污染</li>
+            </ul>
+            <p>
+              <strong>最佳实践：</strong
+              >优先使用const，只有当变量需要重新赋值时才使用let，避免使用var。
+            </p>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// let 声明可变变量
+let count = 0;
+count = 1;
+console.log(count); // 输出: 1
+
+// const 声明不可变变量
+const PI = 3.14159;
+// PI = 3.14; // 错误: 不能修改const变量
+
+// let/const 有块级作用域
+if (true) {
+    let blockVar = "块级变量";
+    const blockConst = "块级常量";
+    console.log(blockVar, blockConst); // 输出: 块级变量 块级常量
+}
+// console.log(blockVar); // 错误: blockVar未定义
+
+// var 没有块级作用域
+if (true) {
+    var varVar = "函数级变量";
+    console.log(varVar); // 输出: 函数级变量
+}
+console.log(varVar); // 输出: 函数级变量</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>扩展运算符和剩余参数</h3>
+            <p>
+              <strong>用途：</strong
+              >扩展运算符用于展开数组或对象，剩余参数用于收集函数多余的参数，两者都使代码更加灵活和简洁。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>扩展运算符：</li>
+              <ul>
+                <li>合并数组或对象</li>
+                <li>将数组转换为函数参数</li>
+                <li>创建对象的浅拷贝</li>
+                <li>在React/Vue等框架中传递props</li>
+              </ul>
+              <li>剩余参数：</li>
+              <ul>
+                <li>处理任意数量的函数参数</li>
+                <li>实现可变参数的函数</li>
+                <li>与解构赋值结合使用</li>
+              </ul>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 扩展运算符 (...)
+const arr1 = [1, 2, 3];
+const arr2 = [...arr1, 4, 5];
+console.log(arr2); // 输出: [1, 2, 3, 4, 5]
+
+const obj1 = { a: 1, b: 2 };
+const obj2 = { ...obj1, c: 3, d: 4 };
+console.log(obj2); // 输出: { a: 1, b: 2, c: 3, d: 4 }
+
+// 剩余参数
+function sum(...numbers) {
+    return numbers.reduce((total, num) => total + num, 0);
+}
+
+console.log(sum(1, 2, 3, 4, 5)); // 输出: 15
+
+// 函数参数中的剩余参数
+function greet(name, ...messages) {
+    console.log(`Hello, ${name}!`);
+    messages.forEach(msg => console.log(msg));
+}
+
+greet("张三", "How are you?", "Welcome!");
+// 输出:
+// Hello, 张三!
+// How are you?
+// Welcome!</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>对象字面量增强</h3>
+            <p>
+              <strong>用途：</strong
+              >对象字面量增强提供了更简洁的对象创建语法，包括属性简写、方法简写和计算属性名。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>属性简写：当变量名与属性名相同时使用，减少重复代码</li>
+              <li>方法简写：简化对象方法的定义，使代码更简洁</li>
+              <li>
+                计算属性名：动态生成对象属性名，适用于需要根据变量或表达式创建属性的场景
+              </li>
+              <li>在React/Vue等框架中定义组件的props、methods等</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 属性简写
+const name = "张三";
+const age = 20;
+const person = { name, age };
+console.log(person); // 输出: { name: "张三", age: 20 }
+
+// 方法简写
+const obj = {
+    name: "张三",
+    sayHello() {
+        console.log(`Hello, ${this.name}!`);
+    }
+};
+
+obj.sayHello(); // 输出: Hello, 张三!
+
+// 计算属性名
+const propName = "age";
+const person2 = {
+    name: "李四",
+    [propName]: 22
+};
+console.log(person2); // 输出: { name: "李四", age: 22 }
+
+// 动态计算属性名
+const prefix = "user";
+const user = {
+    [`${prefix}Name`]: "王五",
+    [`${prefix}Age`]: 25
+};
+console.log(user); // 输出: { userName: "王五", userAge: 25 }</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>Promise</h3>
+            <p>
+              <strong>用途：</strong
+              >Promise是用于处理异步操作的对象，它可以避免回调地狱，使异步代码更加清晰和可维护。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>处理异步API请求（如fetch、axios等）</li>
+              <li>执行多个异步操作并等待它们完成</li>
+              <li>处理文件读写等I/O操作</li>
+              <li>实现超时处理和错误捕获</li>
+              <li>与async/await结合使用，使异步代码更像同步代码</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 基本Promise
+const promise = new Promise((resolve, reject) => {
+    setTimeout(() => {
+        resolve("成功");
+    }, 1000);
+});
+
+promise
+    .then(result => console.log(result)) // 输出: 成功
+    .catch(error => console.error(error));
+
+// Promise.all
+const promise1 = Promise.resolve(1);
+const promise2 = Promise.resolve(2);
+const promise3 = Promise.resolve(3);
+
+Promise.all([promise1, promise2, promise3])
+    .then(results => console.log(results)) // 输出: [1, 2, 3]
+    .catch(error => console.error(error));
+
+// Promise.race
+const promiseA = new Promise((resolve) => setTimeout(() => resolve("A"), 100));
+const promiseB = new Promise((resolve) => setTimeout(() => resolve("B"), 50));
+
+Promise.race([promiseA, promiseB])
+    .then(result => console.log(result)) // 输出: B
+    .catch(error => console.error(error));</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>async/await</h3>
+            <p>
+              <strong>用途：</strong
+              >async/await是基于Promise的语法糖，使异步代码看起来更像同步代码，提高代码的可读性和可维护性。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>处理多个连续的异步操作</li>
+              <li>与Promise结合使用，简化异步代码</li>
+              <li>在React/Vue等框架中处理API请求</li>
+              <li>实现复杂的异步业务逻辑</li>
+              <li>错误处理更加直观（使用try-catch）</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 基本async/await
+async function fetchData() {
+    try {
+        const response = await fetch('https://api.example.com/data');
+        const data = await response.json();
+        console.log(data);
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+// async函数返回Promise
+async function add(a, b) {
+    return a + b;
+}
+
+add(5, 3).then(result => console.log(result)); // 输出: 8
+
+// 并行执行
+async function parallelTasks() {
+    const [result1, result2] = await Promise.all([
+        fetch('https://api.example.com/data1').then(r => r.json()),
+        fetch('https://api.example.com/data2').then(r => r.json())
+    ]);
+    console.log(result1, result2);
+}</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>ES6+数组方法</h3>
+            <p>
+              <strong>用途：</strong
+              >ES6+提供了丰富的数组方法，使数组操作更加简洁和高效，减少了手动循环的需要。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>map：转换数组中的每个元素（如格式化数据、计算新值等）</li>
+              <li>filter：筛选数组中的元素（如过滤符合条件的数据）</li>
+              <li>
+                reduce：将数组归约为单个值（如求和、求平均值、构建对象等）
+              </li>
+              <li>forEach：遍历数组并执行操作（如更新DOM、发送请求等）</li>
+              <li>
+                find：查找第一个符合条件的元素（如查找用户、查找特定商品等）
+              </li>
+              <li>
+                some：检查数组是否包含符合条件的元素（如验证是否有错误、是否有选中项等）
+              </li>
+              <li>
+                every：检查数组所有元素是否都符合条件（如验证表单数据、检查权限等）
+              </li>
+              <li>
+                includes：检查数组是否包含指定元素（如检查用户是否在列表中、检查标签是否存在等）
+              </li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>const numbers = [1, 2, 3, 4, 5];
+
+// map: 映射数组
+const doubled = numbers.map(num => num * 2);
+console.log(doubled); // 输出: [2, 4, 6, 8, 10]
+
+// filter: 过滤数组
+const evenNumbers = numbers.filter(num => num % 2 === 0);
+console.log(evenNumbers); // 输出: [2, 4]
+
+// reduce: 归约数组
+const sum = numbers.reduce((total, num) => total + num, 0);
+console.log(sum); // 输出: 15
+
+// forEach: 遍历数组
+numbers.forEach(num => console.log(num));
+
+// find: 查找元素
+const found = numbers.find(num => num > 3);
+console.log(found); // 输出: 4
+
+// some: 检查是否有元素满足条件
+const hasEven = numbers.some(num => num % 2 === 0);
+console.log(hasEven); // 输出: true
+
+// every: 检查是否所有元素都满足条件
+const allPositive = numbers.every(num => num > 0);
+console.log(allPositive); // 输出: true
+
+// includes: 检查数组是否包含指定元素
+const includesThree = numbers.includes(3);
+console.log(includesThree); // 输出: true</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>ES6+字符串方法</h3>
+            <p>
+              <strong>用途：</strong
+              >ES6+提供了丰富的字符串方法，使字符串操作更加便捷和高效。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>
+                includes：检查字符串是否包含指定内容（如搜索功能、验证输入等）
+              </li>
+              <li>
+                startsWith：检查字符串是否以指定内容开头（如检查URL协议、文件扩展名等）
+              </li>
+              <li>
+                endsWith：检查字符串是否以指定内容结尾（如检查文件类型、验证邮箱域名等）
+              </li>
+              <li>repeat：重复字符串（如生成分隔符、创建占位符等）</li>
+              <li>padStart/padEnd：填充字符串（如格式化数字、对齐文本等）</li>
+              <li>
+                trim/trimStart/trimEnd：去除空白字符（如处理用户输入、清理数据等）
+              </li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>const str = "Hello, World!";
+
+// includes: 检查字符串是否包含指定子串
+console.log(str.includes("World")); // 输出: true
+
+// startsWith: 检查字符串是否以指定子串开头
+console.log(str.startsWith("Hello")); // 输出: true
+
+// endsWith: 检查字符串是否以指定子串结尾
+console.log(str.endsWith("!")); // 输出: true
+
+// repeat: 重复字符串
+console.log("Hi!".repeat(3)); // 输出: Hi!Hi!Hi!
+
+// padStart: 在字符串开头填充
+console.log("5".padStart(2, "0")); // 输出: 05
+
+// padEnd: 在字符串结尾填充
+console.log("Hi".padEnd(4, "!")); // 输出: Hi!!
+
+// trim: 去除字符串两端的空白
+console.log("  Hello  ".trim()); // 输出: Hello
+
+// trimStart: 去除字符串开头的空白
+console.log("  Hello  ".trimStart()); // 输出: Hello  
+
+// trimEnd: 去除字符串结尾的空白
+console.log("  Hello  ".trimEnd()); // 输出:   Hello</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>Set和Map</h3>
+            <p>
+              <strong>用途：</strong
+              >Set是无重复元素的集合，Map是键值对集合，它们提供了更灵活的数据结构选择。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>Set：</li>
+              <ul>
+                <li>存储唯一值（如去重数组）</li>
+                <li>跟踪元素是否存在</li>
+                <li>实现集合操作（如交集、并集、差集）</li>
+                <li>存储DOM元素引用</li>
+              </ul>
+              <li>Map：</li>
+              <ul>
+                <li>存储键值对（比对象更灵活，键可以是任意类型）</li>
+                <li>维护键值映射关系</li>
+                <li>缓存数据</li>
+                <li>存储元数据</li>
+              </ul>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// Set: 无重复元素的集合
+const set = new Set();
+set.add(1);
+set.add(2);
+set.add(1); // 重复元素不会被添加
+console.log(set.size); // 输出: 2
+console.log(set.has(1)); // 输出: true
+set.delete(2);
+console.log(set.has(2)); // 输出: false
+
+// 遍历Set
+set.forEach(value => console.log(value));
+
+// Map: 键值对集合
+const map = new Map();
+map.set("name", "张三");
+map.set("age", 20);
+console.log(map.get("name")); // 输出: 张三
+console.log(map.has("age")); // 输出: true
+map.delete("age");
+console.log(map.size); // 输出: 1
+
+// 遍历Map
+map.forEach((value, key) => console.log(`${key}: ${value}`));</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>Symbol类型</h3>
+            <p>
+              <strong>用途：</strong
+              >Symbol是一种新的原始数据类型，用于创建唯一标识符，避免属性名冲突。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>作为对象的唯一属性键，避免属性名冲突</li>
+              <li>定义常量，确保唯一性</li>
+              <li>实现迭代器和生成器</li>
+              <li>
+                定义元编程相关的方法（如Symbol.hasInstance、Symbol.iterator等）
+              </li>
+              <li>在框架和库中用于内部实现细节</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 创建Symbol
+const sym1 = Symbol();
+const sym2 = Symbol('description');
+const sym3 = Symbol('description');
+
+console.log(sym2 === sym3); // 输出: false，每个Symbol都是唯一的
+
+// 作为对象属性
+const obj = {
+  [sym1]: 'value1',
+  [Symbol('key')]: 'value2'
+};
+
+console.log(obj[sym1]); // 输出: value1
+
+// 内置Symbol
+const arr = [1, 2, 3];
+const iterator = arr[Symbol.iterator]();
+console.log(iterator.next()); // { value: 1, done: false }
+console.log(iterator.next()); // { value: 2, done: false }
+console.log(iterator.next()); // { value: 3, done: false }
+console.log(iterator.next()); // { value: undefined, done: true }</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>WeakSet和WeakMap</h3>
+            <p>
+              <strong>用途：</strong
+              >WeakSet和WeakMap是弱引用的数据结构，它们不会阻止垃圾回收器回收引用的对象，避免内存泄漏。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>WeakSet：</li>
+              <ul>
+                <li>存储DOM元素引用，避免内存泄漏</li>
+                <li>跟踪对象是否存在（如已处理的对象）</li>
+                <li>实现对象的私有属性（通过WeakSet存储）</li>
+              </ul>
+              <li>WeakMap：</li>
+              <ul>
+                <li>存储对象的元数据，不会影响对象的垃圾回收</li>
+                <li>实现缓存，键对象被回收时自动清理缓存</li>
+                <li>在框架中存储对象的状态信息</li>
+                <li>实现对象的私有属性（通过WeakMap存储）</li>
+              </ul>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// WeakSet: 只能存储对象，弱引用
+const weakSet = new WeakSet();
+const obj1 = { name: '张三' };
+const obj2 = { name: '李四' };
+
+weakSet.add(obj1);
+weakSet.add(obj2);
+console.log(weakSet.has(obj1)); // 输出: true
+
+// 当对象被垃圾回收时，WeakSet中的引用会自动移除
+obj1 = null;
+
+// WeakMap: 键只能是对象，弱引用
+const weakMap = new WeakMap();
+const key1 = { id: 1 };
+const key2 = { id: 2 };
+
+weakMap.set(key1, 'value1');
+weakMap.set(key2, 'value2');
+console.log(weakMap.get(key1)); // 输出: value1
+
+// 当键对象被垃圾回收时，WeakMap中的条目会自动移除
+key1 = null;</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>迭代器和生成器</h3>
+            <p>
+              <strong>用途：</strong
+              >迭代器和生成器提供了一种更灵活的方式来遍历数据，生成器还可以用于控制异步流程。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>迭代器：</li>
+              <ul>
+                <li>自定义对象的遍历行为</li>
+                <li>实现可迭代协议</li>
+                <li>与for...of循环配合使用</li>
+              </ul>
+              <li>生成器：</li>
+              <ul>
+                <li>惰性计算（按需生成数据）</li>
+                <li>控制异步流程（如早期的异步编程方案）</li>
+                <li>实现无限序列</li>
+                <li>简化复杂的遍历逻辑</li>
+                <li>与async/await结合使用</li>
+              </ul>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 生成器函数
+function* generatorFunction() {
+  yield 1;
+  yield 2;
+  yield 3;
+}
+
+const generator = generatorFunction();
+console.log(generator.next()); // { value: 1, done: false }
+console.log(generator.next()); // { value: 2, done: false }
+console.log(generator.next()); // { value: 3, done: false }
+console.log(generator.next()); // { value: undefined, done: true }
+
+// 生成器遍历
+for (const value of generatorFunction()) {
+  console.log(value); // 输出: 1, 2, 3
+}
+
+// 自定义迭代器
+const customIterable = {
+  [Symbol.iterator]() {
+    let count = 0;
+    return {
+      next() {
+        count++;
+        if (count <= 3) {
+          return { value: count, done: false };
+        } else {
+          return { value: undefined, done: true };
+        }
+      }
+    };
+  }
+};
+
+for (const value of customIterable) {
+  console.log(value); // 输出: 1, 2, 3
+}</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>代理（Proxy）和反射（Reflect）</h3>
+            <p>
+              <strong>用途：</strong
+              >Proxy用于创建对象的代理，拦截并自定义对象的操作；Reflect提供了操作对象的统一API，与Proxy配合使用。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>数据验证（如表单验证、对象属性验证）</li>
+              <li>数据劫持（如Vue 3的响应式系统）</li>
+              <li>日志记录和监控</li>
+              <li>访问控制（如权限管理）</li>
+              <li>属性默认值</li>
+              <li>缓存代理</li>
+              <li>实现ORM（对象关系映射）</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 基本Proxy
+const target = { name: '张三', age: 20 };
+const proxy = new Proxy(target, {
+  get(target, property) {
+    console.log(`获取属性: ${property}`);
+    return Reflect.get(target, property);
+  },
+  set(target, property, value) {
+    console.log(`设置属性: ${property} = ${value}`);
+    return Reflect.set(target, property, value);
+  },
+  deleteProperty(target, property) {
+    console.log(`删除属性: ${property}`);
+    return Reflect.deleteProperty(target, property);
+  }
+});
+
+console.log(proxy.name); // 输出: 获取属性: name, 张三
+proxy.age = 21; // 输出: 设置属性: age = 21
+console.log(proxy.age); // 输出: 获取属性: age, 21
+delete proxy.age; // 输出: 删除属性: age
+console.log(proxy.age); // 输出: 获取属性: age, undefined
+
+// 验证器示例
+function createValidator(target, schema) {
+  return new Proxy(target, {
+    set(target, property, value) {
+      if (schema[property]) {
+        if (!schema[property](value)) {
+          throw new Error(`属性 ${property} 验证失败`);
+        }
+      }
+      return Reflect.set(target, property, value);
+    }
+  });
+}
+
+const personSchema = {
+  name: (value) => typeof value === 'string' && value.length > 0,
+  age: (value) => typeof value === 'number' && value >= 0
+};
+
+const person = createValidator({ name: '张三', age: 20 }, personSchema);
+// person.age = -1; // 会抛出错误</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>模块化（import/export）</h3>
+            <p>
+              <strong>用途：</strong
+              >模块化允许将代码分割成独立的文件，提高代码的可维护性、可重用性和可读性。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>将大型应用拆分为多个小模块</li>
+              <li>封装和复用代码（如工具函数、组件等）</li>
+              <li>管理依赖关系</li>
+              <li>实现按需加载（通过动态导入）</li>
+              <li>在前端框架中组织代码结构</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 导出模块 (module.js)
+// export const name = '张三';
+// export const age = 20;
+// export function greet() {
+//   return `Hello, ${name}!`;
+// }
+
+// 默认导出
+// export default function() {
+//   return '默认导出';
+// }
+
+// 导入模块
+// import { name, age, greet } from './module.js';
+// import defaultExport from './module.js';
+// import * as module from './module.js';
+
+// 动态导入
+// async function loadModule() {
+//   const module = await import('./module.js');
+//   console.log(module.name);
+// }
+// loadModule();</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>可选链操作符（?.）</h3>
+            <p>
+              <strong>用途：</strong
+              >可选链操作符允许安全地访问嵌套对象的属性，当中间属性不存在时不会抛出错误，而是返回undefined。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>访问可能不存在的嵌套对象属性（如API返回的数据）</li>
+              <li>调用可能不存在的方法</li>
+              <li>访问数组的可能越界索引</li>
+              <li>避免大量的null/undefined检查</li>
+              <li>简化条件判断逻辑</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 基本用法
+const user = {
+  profile: {
+    name: '张三',
+    // age: 20
+  }
+};
+
+console.log(user.profile?.name); // 输出: 张三
+console.log(user.profile?.age); // 输出: undefined
+console.log(user.address?.street); // 输出: undefined
+
+// 可选链与函数调用
+const obj = {
+  // sayHello: function() {
+  //   return 'Hello';
+  // }
+};
+
+console.log(obj.sayHello?.()); // 输出: undefined，不会报错
+
+// 可选链与数组
+const arr = [1, 2, 3];
+console.log(arr[0]); // 输出: 1
+console.log(arr[5]?.toString()); // 输出: undefined，不会报错</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>空值合并操作符（??）</h3>
+            <p>
+              <strong>用途：</strong
+              >空值合并操作符用于为null或undefined的值提供默认值，与逻辑或（||）不同，它只对null和undefined生效。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>为可能为null或undefined的变量提供默认值</li>
+              <li>与可选链操作符结合使用，处理可能不存在的属性</li>
+              <li>避免0、空字符串、false等falsy值被错误地替换为默认值</li>
+              <li>配置项的默认值设置</li>
+              <li>函数参数的默认值处理</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 基本用法
+const name = null ?? '默认名称';
+console.log(name); // 输出: 默认名称
+
+const age = 0 ?? 20;
+console.log(age); // 输出: 0，因为0不是null或undefined
+
+const score = '' ?? 60;
+console.log(score); // 输出: ''，因为空字符串不是null或undefined
+
+// 与可选链结合使用
+const user = {
+  profile: {
+    // name: '张三'
+  }
+};
+
+const userName = user.profile?.name ?? '未知用户';
+console.log(userName); // 输出: 未知用户
+
+// 与逻辑或的区别
+const count = 0;
+console.log(count || 10); // 输出: 10，因为0是falsy值
+console.log(count ?? 10); // 输出: 0，因为0不是null或undefined</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>数值分隔符和BigInt</h3>
+            <p>
+              <strong>用途：</strong
+              >数值分隔符用于提高大数字的可读性，BigInt用于表示任意精度的整数，解决了JavaScript中数字精度的限制。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>数值分隔符：</li>
+              <ul>
+                <li>表示大数字（如金额、人口数量等）</li>
+                <li>提高代码的可读性</li>
+                <li>避免数字输入错误</li>
+              </ul>
+              <li>BigInt：</li>
+              <ul>
+                <li>处理超出Number范围的大整数</li>
+                <li>进行高精度的数学计算</li>
+                <li>处理时间戳、ID等大数值</li>
+                <li>与后端大整数类型交互</li>
+              </ul>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 数值分隔符
+const billion = 1_000_000_000;
+console.log(billion); // 输出: 1000000000
+
+const pi = 3.141_592_653_589;
+console.log(pi); // 输出: 3.141592653589
+
+// BigInt类型
+const bigNumber = 9007199254740991n;
+const evenBigger = BigInt(9007199254740991);
+
+console.log(bigNumber); // 输出: 9007199254740991n
+console.log(typeof bigNumber); // 输出: bigint
+
+// BigInt运算
+const sum = 1n + 2n;
+console.log(sum); // 输出: 3n
+
+// 注意: BigInt不能与普通数字混合运算
+// const result = 1n + 2; // 会报错</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>其他ES6+特性</h3>
+            <p>
+              <strong>用途：</strong
+              >ES6+还提供了许多其他实用特性，进一步简化了JavaScript代码的编写。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>字符串原始值访问：处理包含转义字符的字符串（如文件路径）</li>
+              <li>函数参数默认值：简化函数调用，避免传递undefined</li>
+              <li>for...of循环：遍历可迭代对象（如数组、Set、Map等）</li>
+              <li>数组解构的更多用法：快速提取数组元素，设置默认值</li>
+              <li>交换变量：简化变量交换操作，无需临时变量</li>
+              <li>对象解构的更多用法：提取对象属性，剩余属性收集</li>
+              <li>模板字符串的更多用法：创建复杂的多行字符串，嵌入表达式</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 字符串原始值访问
+const path = String.raw`C:\Users\name\file.txt`;
+console.log(path); // 输出: C:\Users\name\file.txt
+
+// 函数参数默认值
+function greet(name = 'Guest', age = 18) {
+  return `Hello, ${name}! You are ${age} years old.`;
+}
+
+console.log(greet()); // 输出: Hello, Guest! You are 18 years old.
+console.log(greet('张三', 20)); // 输出: Hello, 张三! You are 20 years old.
+
+// for...of循环
+const arr = [1, 2, 3];
+for (const value of arr) {
+  console.log(value); // 输出: 1, 2, 3
+}
+
+// 数组解构的更多用法
+const [a, b, c = 3] = [1, 2];
+console.log(a, b, c); // 输出: 1 2 3
+
+// 交换变量
+let x = 1, y = 2;
+[x, y] = [y, x];
+console.log(x, y); // 输出: 2 1
+
+// 对象解构的更多用法
+const person = { name: '张三', age: 20, city: '北京' };
+const { name, ...rest } = person;
+console.log(name); // 输出: 张三
+console.log(rest); // 输出: { age: 20, city: '北京' }
+
+// 模板字符串的更多用法
+const name = '张三';
+const age = 20;
+const message = `
+  姓名: ${name}
+  年龄: ${age}
+  成年: ${age >= 18 ? '是' : '否'}
+`;
+console.log(message);</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>ES2020+新特性</h3>
+            <p>
+              <strong>用途：</strong
+              >ES2020及以后版本引入了更多实用特性，进一步提升了JavaScript的表达能力和开发效率。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>
+                空值合并赋值运算符（??=）：为null或undefined的值设置默认值
+              </li>
+              <li>逻辑赋值运算符（&&=, ||=）：简化条件赋值操作</li>
+              <li>String.prototype.matchAll()：获取所有匹配结果的迭代器</li>
+              <li>Promise.allSettled()：等待所有Promise完成（无论成功失败）</li>
+              <li>动态导入（import()）：实现按需加载，优化首屏加载性能</li>
+              <li>BigInt：处理超出Number范围的大整数</li>
+              <li>globalThis：统一的全局对象引用</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 空值合并赋值运算符（??=）
+let username = null;
+username ??= 'default_user';
+console.log(username); // 输出: default_user
+
+let existingUser = '张三';
+existingUser ??= 'default_user';
+console.log(existingUser); // 输出: 张三
+
+// 逻辑赋值运算符
+let count = 0;
+count ||= 10; // 相当于 count = count || 10
+console.log(count); // 输出: 10
+
+let isActive = true;
+isActive &&= false; // 相当于 isActive = isActive && false
+console.log(isActive); // 输出: false
+
+// String.prototype.matchAll()
+const text = 'Hello 123 World 456';
+const regex = /\d+/g;
+const matches = [...text.matchAll(regex)];
+console.log(matches); // 输出: [['123'], ['456']]
+
+// Promise.allSettled()
+const promise1 = Promise.resolve('成功');
+const promise2 = Promise.reject('失败');
+
+Promise.allSettled([promise1, promise2])
+  .then(results => {
+    console.log('所有Promise状态:', results);
+    /* 输出:
+    [
+        { status: 'fulfilled', value: '成功' },
+        { status: 'rejected', reason: '失败' }
+    ]
+    */
+  });
+
+// 动态导入（import()）
+async function loadModule() {
+  try {
+    // 动态导入模块
+    const module = await import('./module.js');
+    console.log(module.default);
+  } catch (error) {
+    console.error('模块加载失败:', error);
+  }
+}
+
+// globalThis
+console.log(globalThis); // 在浏览器中返回window，在Node.js中返回global
+
+// BigInt
+const bigNumber = 9007199254740991n;
+const evenBigger = BigInt('900719925474099123456789');
+console.log(bigNumber + evenBigger); // 输出: 900719925474099123456789n</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>ES6+特性的实际应用</h3>
+            <p>
+              <strong>用途：</strong
+              >ES6+特性在实际项目开发中有着广泛的应用，能够显著提高代码质量和开发效率。
+            </p>
+            <p><strong>应用场景：</strong></p>
+            <ul>
+              <li>API请求处理：使用async/await和Promise处理异步API请求</li>
+              <li>状态管理：使用解构赋值和扩展运算符处理状态更新</li>
+              <li>
+                函数式编程：使用箭头函数、数组方法和高阶函数实现函数式编程
+              </li>
+              <li>模块管理：使用import/export实现代码模块化</li>
+              <li>响应式系统：使用Proxy实现数据劫持和响应式更新</li>
+              <li>数据处理：使用Set/Map、数组方法等处理复杂数据</li>
+              <li>错误处理：使用try-catch和Promise的catch方法处理错误</li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 实际应用：API请求处理
+async function fetchUserData(userId) {
+  try {
+    // 使用async/await处理异步请求
+    const response = await fetch(`https://api.example.com/users/${userId}`);
+    if (!response.ok) {
+      throw new Error('网络请求失败');
+    }
+    // 解构赋值提取需要的数据
+    const { name, email, address: { city } } = await response.json();
+    return { name, email, city };
+  } catch (error) {
+    console.error('获取用户数据失败:', error);
+    return null;
+  }
+}
+
+// 实际应用：状态管理
+function updateUserState(state, updates) {
+  // 使用扩展运算符和对象解构更新状态
+  return {
+    ...state,
+    ...updates,
+    // 深度更新
+    address: {
+      ...state.address,
+      ...updates.address
+    }
+  };
+}
+
+// 实际应用：数据处理
+function processData(data) {
+  return data
+    // 过滤无效数据
+    .filter(item => item && item.active)
+    // 转换数据格式
+    .map(item => ({
+      id: item.id,
+      name: item.name.toUpperCase(),
+      value: item.value * 2
+    }))
+    // 按值排序
+    .sort((a, b) => a.value - b.value)
+    // 计算总值
+    .reduce((total, item) => total + item.value, 0);
+}
+
+// 实际应用：模块化
+// utils.js
+// export function formatDate(date) {
+//   return new Intl.DateTimeFormat('zh-CN').format(date);
+// }
+
+// export function calculateTotal(items) {
+//   return items.reduce((total, item) => total + item.price * item.quantity, 0);
+// }
+
+// main.js
+// import { formatDate, calculateTotal } from './utils.js';
+// console.log(formatDate(new Date()));
+// console.log(calculateTotal([{ price: 10, quantity: 2 }, { price: 20, quantity: 1 }]));</code></pre>
+            </div>
+          </div>
+
+          <div class="example">
+            <h3>ES6+特性最佳实践</h3>
+            <p>
+              <strong>用途：</strong
+              >掌握ES6+特性的最佳实践，能够写出更简洁、更高效、更可维护的代码。
+            </p>
+            <p><strong>最佳实践：</strong></p>
+            <ul>
+              <li>
+                <strong>变量声明：</strong
+                >优先使用const，只有当变量需要重新赋值时才使用let，避免使用var
+              </li>
+              <li>
+                <strong>箭头函数：</strong
+                >在回调函数和简短函数中使用箭头函数，避免this指向问题
+              </li>
+              <li>
+                <strong>解构赋值：</strong
+                >在函数参数和对象/数组操作中使用解构赋值，使代码更简洁
+              </li>
+              <li>
+                <strong>模板字符串：</strong
+                >在需要拼接字符串时使用模板字符串，避免使用+运算符
+              </li>
+              <li>
+                <strong>扩展运算符：</strong
+                >在合并数组/对象、传递参数时使用扩展运算符
+              </li>
+              <li>
+                <strong>Promise和async/await：</strong
+                >使用async/await处理异步操作，使代码更清晰
+              </li>
+              <li>
+                <strong>数组方法：</strong
+                >使用map、filter、reduce等方法替代for循环，使代码更函数式
+              </li>
+              <li>
+                <strong>模块化：</strong
+                >使用import/export实现代码模块化，提高代码可维护性
+              </li>
+              <li>
+                <strong>可选链和空值合并：</strong
+                >在访问可能不存在的属性时使用可选链，在设置默认值时使用空值合并
+              </li>
+              <li>
+                <strong>Set和Map：</strong
+                >在需要存储唯一值或键值对时使用Set和Map，提高代码可读性
+              </li>
+            </ul>
+            <div class="code-block">
+              <button class="copy-btn" onclick="copyCode(this)">复制</button>
+              <pre><code>// 最佳实践示例
+
+// 1. 使用const和let
+const PI = 3.14159;
+let count = 0;
+
+// 2. 使用箭头函数
+const numbers = [1, 2, 3, 4, 5];
+const doubled = numbers.map(num => num * 2);
+
+// 3. 使用解构赋值
+function getUserInfo({ name, age, email = 'unknown' }) {
+  return `${name} (${age}) - ${email}`;
+}
+
+// 4. 使用模板字符串
+const user = { name: '张三', age: 20 };
+const message = `Hello, ${user.name}! You are ${user.age} years old.`;
+
+// 5. 使用扩展运算符
+const arr1 = [1, 2, 3];
+const arr2 = [...arr1, 4, 5];
+
+// 6. 使用async/await
+async function getData() {
+  try {
+    const response = await fetch('https://api.example.com/data');
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error(error);
+    return null;
+  }
+}
+
+// 7. 使用数组方法
+const users = [
+  { name: '张三', age: 20, active: true },
+  { name: '李四', age: 22, active: false },
+  { name: '王五', age: 25, active: true }
+];
+
+const activeUserNames = users
+  .filter(user => user.active)
+  .map(user => user.name);
+
+// 8. 使用可选链和空值合并
+const user = { profile: { name: '张三' } };
+const userName = user.profile?.name ?? '未知用户';
+
+// 9. 使用Set去重
+const uniqueNumbers = [...new Set([1, 2, 3, 1, 2])];
+
+// 10. 使用Map存储键值对
+const userMap = new Map();
+userMap.set('张三', 20);
+userMap.set('李四', 22);
+console.log(userMap.get('张三')); // 20</code></pre>
+            </div>
+            <button class="button" onclick="testES6()">测试ES6+特性</button>
+            <div class="result" id="es6-result"></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- 底部 -->
+      <footer>
+        <p>&copy; 2026 JavaScript高级学习</p>
+      </footer>
+    </div>
+
+    <script>
+      // 复制代码功能
+      function copyCode(button) {
+        const codeBlock = button.nextElementSibling
+        const code = codeBlock.textContent
+        navigator.clipboard.writeText(code).then(() => {
+          button.textContent = '已复制'
+          setTimeout(() => {
+            button.textContent = '复制'
+          }, 2000)
+        })
+      }
+
+      // ES6+特性测试
+      function testES6() {
+        // 箭头函数
+        const add = (a, b) => a + b
+        const double = (x) => x * 2
+
+        // 解构赋值
+        const { name, age, gender = '未知' } = { name: '张三', age: 20 }
+        const [first, second, ...rest] = [1, 2, 3, 4, 5]
+
+        // 模板字符串
+        const message = `Hello, ${name}! You are ${age} years old.`
+
+        // 扩展运算符
+        const arr1 = [1, 2, 3]
+        const arr2 = [...arr1, 4, 5]
+
+        // 对象字面量增强
+        const person = { name, age }
+
+        // 数组方法
+        const numbers = [1, 2, 3, 4, 5]
+        const doubled = numbers.map((num) => num * 2)
+        const evenNumbers = numbers.filter((num) => num % 2 === 0)
+        const sum = numbers.reduce((total, num) => total + num, 0)
+
+        // 字符串方法
+        const str = 'Hello, World!'
+        const includesWorld = str.includes('World')
+        const startsWithHello = str.startsWith('Hello')
+
+        // Set和Map
+        const set = new Set([1, 2, 3, 1]) // 自动去重
+        const map = new Map()
+        map.set('name', '李四')
+        map.set('age', 22)
+
+        // ES2020+新特性
+        // 空值合并赋值运算符
+        let username = null
+        username ??= 'default_user'
+
+        // 逻辑赋值运算符
+        let count = 0
+        count ||= 10
+
+        // String.prototype.matchAll()
+        const text = 'Hello 123 World 456'
+        const regex = /\d+/g
+        const matches = [...text.matchAll(regex)]
+
+        // 可选链和空值合并
+        const user = { profile: { name: '张三' } }
+        const userName = user.profile?.name ?? '未知用户'
+
+        // BigInt
+        const bigNumber = 9007199254740991n
+
+        let result = `
+                箭头函数: add(5, 3) = ${add(5, 3)}, double(4) = ${double(4)}<br>
+                解构赋值: name = ${name}, age = ${age}, gender = ${gender}<br>
+                数组解构: first = ${first}, second = ${second}, rest = [${rest}]<br>
+                模板字符串: ${message}<br>
+                扩展运算符: arr2 = [${arr2}]<br>
+                对象字面量增强: person = { name: ${person.name}, age: ${person.age} }<br>
+                数组方法: doubled = [${doubled}], evenNumbers = [${evenNumbers}], sum = ${sum}<br>
+                字符串方法: includes('World') = ${includesWorld}, startsWith('Hello') = ${startsWithHello}<br>
+                Set: size = ${set.size}, has(1) = ${set.has(1)}<br>
+                Map: name = ${map.get('name')}, age = ${map.get('age')}<br>
+                空值合并赋值: username = ${username}<br>
+                逻辑赋值: count = ${count}<br>
+                matchAll: 找到 ${matches.length} 个数字<br>
+                可选链和空值合并: userName = ${userName}<br>
+                BigInt: ${bigNumber}
+            `
+        document.getElementById('es6-result').innerHTML = result
+      }
+    </script>
+  </body>
+</html>
