@@ -9,8 +9,7 @@
 - [1. 主力 AI 编码工具](#1-主力-ai-编码工具)
 - [2. MCP 工具生态](#2-mcp-工具生态)
 - [3. Skills & Plugins](#3-skills--plugins)
-- [4. 项目实战案例](#4-项目实战案例)
-- [5. AI 编码核心建议](#5-ai-编码核心建议)
+- [4. AI 编码核心建议](#5-ai-编码核心建议)
 
 ---
 
@@ -20,7 +19,7 @@
 
 Claude Code、Cursor、Trae CN、OpenCode
 
-**支持模型**：glm-5 / glm-4.7 / kimi-k2.5 / minmax-2.5 / qwen3.5-plus / composer2.0
+**支持模型**：glm-5 / glm-4.7 / kimi-k2.5 / minmax-2.5 / minmax-2.7 / qwen3.5-plus / composer2.0
 
 ### 💡 各工具特点
 
@@ -31,6 +30,11 @@ Claude Code、Cursor、Trae CN、OpenCode
 - **特点**：工具调度和上下文智能程度最高
 - **适用场景**：复杂的模块方案设计、技术调研等相对复杂的任务首选
 
+学习资源：
+    - [Claude Code 官方文档](https://code.claude.com/docs/zh-CN)
+    - [中文社区](https://claudecn.com/docs/claude-code/)
+
+
 #### Cursor
 
 - **默认模型**：composer2.0
@@ -39,17 +43,18 @@ Claude Code、Cursor、Trae CN、OpenCode
 
 #### OpenCode
 
-- **默认模型**：composer1.5
-- **特点**：速度很快，多工作目录文件读取能力很强
-- **适用场景**：体力编码大量用这个
+- **特点**：开源免费，兼容多个模型
+- **适用场景**：可以作为claude code的平替
 
 #### Trae CN
 
 - **支持模型**：doubao-seed-2.0-code / glm-5 / glm-4.7 / kimi-k2.5 / minmax-2.5 / qwen3.5-plus
 - **特点**：免费，啥模型都能用，能力也还行
-- **适用场景**：白嫖还是香的，可以备用
+- **适用场景**：免费用还是香的，可以备用
 
 > 这里怎么用，我就不分享了，大家自己按需下载对应的编码工具就好，其他的Qoder/通义灵码，我这边体验不多，这里不详细扩展了。
+
+> 关于国外的御三家 claude、gpt、gemini 无疑是当前时间节点的编程能力最强的模型，但因为需要科学上网，使用起来不那么方便，这里就不展开了。国内的模型，glm-5可以作为编程主力模型。
 
 ---
 
@@ -65,7 +70,7 @@ Claude Code、Cursor、Trae CN、OpenCode
 
 #### 2. bing-search
 
-搜索工具，经常查文档查资料，可以引导编码工具使用这个工具，查了资料作为上下文，编码质量成功率更高。
+搜索工具（或者按需换成其他的web_search搜索工具可以），经常查文档查资料，可以引导编码工具使用这个工具，查了资料作为上下文，编码质量成功率更高。
 
 #### 3. context7
 
@@ -83,11 +88,54 @@ Claude Code、Cursor、Trae CN、OpenCode
 
 比如（mysql 或者啥数据库的 MCP 工具），大家可以去 MCP 市场搜一搜（https://www.modelscope.cn/mcp，https://github.com/modelcontextprotocol/servers，https://mcp-get.com， 其他可以自行发现），找到适合自己的工具，能大大提高开发效率。
 
+参考的一个mcp的工具配置：
+
+```json
+{
+  "mcpServers": {
+    "@mcp-get-community/server-curl": {
+      "runtime": "node",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mcp-get-community/server-curl"
+      ]
+    },
+    "context7": {
+      "url": "https://mcp.context7.com/mcp",
+      "headers": {}
+    },
+    "fetch": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-fetch"
+      ]
+    },
+    "bing-search": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "bing-cn-mcp"
+      ]
+    },
+    "chrome-devtools": {
+      "command": "npx -y chrome-devtools-mcp@latest",
+      "env": {},
+      "args": []
+    }
+  }
+}
+```
+
 ---
 
 ## 3. Skills & Plugins
 
 这个是 Claude Code 提出的一个将领域方法论抽取成技能的一种协议，让 AI 编码工具化身为一个领域专家，现在各大编码工具也都支持了。
+
+
 
 ### 📂 安装位置
 
@@ -115,7 +163,7 @@ Claude Code、Cursor、Trae CN、OpenCode
 
 #### 2. 编码开发
 
-通用编码工具可能不知道公司的一些内部的规范、组件的使用方法、测试数据库的地址等等，这个时候可以定制咱们公司内部编码程序员的技能，然后设定触发词（比如，`开发钢联的程序`），然后下次说开发钢联的程序，他就会按照技能的引导去主动的查询规范、资料等等进行编码，这样编码风格和质量能得到有效的提升。
+通用编码工具可能不知道公司的一些内部的规范、组件的使用方法、测试数据库的地址等等，这个时候可以定制咱们公司内部编码程序员的技能，然后设定触发词（比如，`开发xx的程序`），然后下次说开发xx的程序，他就会按照技能的引导去主动的查询规范、资料等等进行编码，这样编码风格和质量能得到有效的提升。
 
 #### 3. 自动化测试
 
@@ -127,7 +175,9 @@ Claude Code、Cursor、Trae CN、OpenCode
 
 ### 🏆 推荐技能
 
-推荐一个网址：可以找 Skills https://skillsmp.com/zh/search
+推荐一些skills市场：可以找 Skills 
+
+[skills市场](https://skillsmp.com/zh) [国内skills市场](https://skillhub.tencent.com/)
 
 #### 1. skill-creator
 
@@ -151,47 +201,7 @@ Superpowers 不是简单的 Prompt 库，而是把软件工程最佳实践（TDD
 
 ---
 
-## 4. 项目实战案例
-
-我这里就以我最近在预研的一个项目：**知识库管理工作台**
-
-### 📋 涉及功能
-
-1. 知识数据的 CRUD
-2. 知识库的混合检索策略，综合标题、描述全文、向量、品种、标签混合权重检索
-
-### 🛠️ 工具和环境依赖
-
-1. Claude Code
-2. Superpowers
-3. server-curl、bing-search、context7、fetch、chrome-devtools
-
-### 💻 项目主语言
-
-Python + JavaScript/HTML
-
-### ⚠️ 这里面我有几个难点
-
-1. 我不会写 Python
-2. 我不会写前端
-3. 我不懂检索领域的分词、全文召回策略、以及混合梯度召回涉及的方案
-
-说白了，假设以我的知识能力，这对我完全是一个陌生的领域。现在我借助 AI 的能力，逐步开发这个管理台。
-
-### 📅 开发步骤
-
-1. 在 Claude Code 通过 `/superpowers:brainstorm` 对齐需求，聊整个功能设计的方方面面、如果需要参考社区的资料 AI 也会去用搜索工具去检索相应的网上的方案作为参考
-2. 需求沟通完毕之后，使用 `/superpowers:write-plan`，制作详实的实施计划，然后仔细阅读实施计划，确保内容符合开发预期
-3. 确认完毕之后 `executing-plans` 执行计划，然后静静等待编码工具完整整个编码即可
-4. 编码完成之后，要求编码工具综合使用 `server-curl` / `chrome-devtools` 工具，依此完成接口测试、整体功能测试，确保主流程跑通
-5. 自动测试完毕之后，人工介入使用，针对一些细节继续纠正优化
-6. 整体完成，即可提测
-
-以上只讲解关键步骤，演示最终结果即可，这一套搞下来，之前感觉一周的设计编码任务，大概一天就搞完了。
-
----
-
-## 5. AI 编码核心建议
+## 4. AI 编码核心建议
 
 最终的 AI 编码建议，几个关键点：
 
@@ -215,4 +225,4 @@ AI 开发不光要让他编写代码，要依次让他通过**编译 → 编写�
 
 ---
 
-**文档结束** | 如有疑问欢迎交流讨论 🤝
+
