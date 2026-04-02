@@ -1,0 +1,31 @@
+# 会议室预订系统 - 部署配置
+# 仅 PostgreSQL 16
+#
+# 启动数据库：docker compose --profile db up -d
+# 停止：docker compose --profile db down
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: ${POSTGRES_CONTAINER_NAME:-meeting_room_postgres}
+    restart: unless-stopped
+    profiles:
+      - db
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d:ro
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-postgres}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-postgres}
+      - POSTGRES_DB=${POSTGRES_DB:-meeting_room}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
+    name: ${POSTGRES_VOLUME_NAME:-meeting_room_postgres_data}

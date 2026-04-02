@@ -1,0 +1,31 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "调试 Spring Boot 后端",
+      "request": "launch",
+      "mainClass": "com.yliu.meetingroom.Application",
+      "projectName": "meeting-room-booking-backend",
+      "cwd": "${workspaceFolder}/backend"
+    },
+    {
+      "type": "node",
+      "name": "启动 Vue 前端",
+      "request": "launch",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["run", "dev"],
+      "cwd": "${workspaceFolder}/frontend",
+      "console": "integratedTerminal"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "全栈调试 (后端 + 前端)",
+      "configurations": [
+        "调试 Spring Boot 后端",
+        "启动 Vue 前端"
+      ]
+    }
+  ]
+}
