@@ -2,6 +2,7 @@
 
 ## 项目结构
 
+```
 ├─api api 目录，包含所有 API 相关的代码
 ├─assets assets 目录，包含所有静态资源，如图片、字体等
 ├─components components 目录，包含所有项目级别的 Vue 组件的代码
@@ -33,6 +34,7 @@ package.json 项目依赖配置文件
 tsconfig.json TypeScript 配置文件
 vite.config.js Vite 配置文件
 yarn.lock Yarn 锁文件(项目依赖锁文件)
+```
 
 ## 项目说明
 
