@@ -42,3 +42,13 @@ ehthumbs.db
 # 临时文件
 *.tmp
 *.temp
+/.claude/
+
+# Java 编译文件
+*.class
+*.jar
+*.war
+*.ear
+/target/
+/out/
+
