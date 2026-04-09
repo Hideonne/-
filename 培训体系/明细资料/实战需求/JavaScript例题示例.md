@@ -37,9 +37,29 @@
 - 返回值：布尔值（是闰年返回true，否则返回false）
 - 闰年规则：能被4整除但不能被100整除，或者能被400整除
 
+### 4. 字符串操作
+
+**题目**：请创建一个函数，反转字符串。
+
+**要求**：
+
+- 函数名：`reverseString`
+- 参数：字符串
+- 返回值：反转后的字符串
+
+### 5. 数字操作
+
+**题目**：请创建一个函数，将数字转换为千分位格式。
+
+**要求**：
+
+- 函数名：`formatNumber`
+- 参数：数字
+- 返回值：千分位格式的字符串
+
 ## 二、函数
 
-### 4. 函数声明与调用
+### 6. 函数声明与调用
 
 **题目**：请创建一个函数，计算数组中所有元素的和。
 
@@ -49,7 +69,7 @@
 - 参数：数组
 - 返回值：数组元素的和
 
-### 5. 箭头函数
+### 7. 箭头函数
 
 **题目**：请使用箭头函数重写以下函数。
 
@@ -59,7 +79,7 @@ function greet(name) {
 }
 ```
 
-### 6. 闭包
+### 8. 闭包
 
 **题目**：请创建一个计数器函数，每次调用返回递增的数字。
 
@@ -69,9 +89,20 @@ function greet(name) {
 - 无参数
 - 返回值：一个函数，每次调用返回递增的数字（从1开始）
 
+### 9. 递归
+
+**题目**：请创建一个递归函数，计算斐波那契数列的第n项。
+
+**要求**：
+
+- 函数名：`fibonacci`
+- 参数：数字n（从0开始）
+- 返回值：斐波那契数列的第n项
+- 斐波那契数列：0, 1, 1, 2, 3, 5, 8, 13, ...
+
 ## 三、对象与数组
 
-### 7. 对象操作
+### 10. 对象操作
 
 **题目**：请创建一个函数，合并两个对象的属性。
 
@@ -81,7 +112,7 @@ function greet(name) {
 - 参数：两个对象
 - 返回值：合并后的新对象（如果有相同属性，第二个对象的属性值覆盖第一个）
 
-### 8. 数组方法
+### 11. 数组方法
 
 **题目**：请创建一个函数，过滤数组中的偶数并返回新数组。
 
@@ -91,7 +122,7 @@ function greet(name) {
 - 参数：数字数组
 - 返回值：只包含偶数的新数组
 
-### 9. 数组操作
+### 12. 数组操作
 
 **题目**：请创建一个函数，将数组中的元素按升序排序。
 
@@ -101,31 +132,19 @@ function greet(name) {
 - 参数：数字数组
 - 返回值：排序后的新数组
 
-## 四、DOM操作与事件处理
+### 13. 数组去重
 
-### 10. DOM选择与修改
-
-**题目**：请创建一个函数，根据ID选择元素并修改其文本内容。
+**题目**：请创建一个函数，去除数组中的重复元素。
 
 **要求**：
 
-- 函数名：`updateElementText`
-- 参数：元素ID（字符串），新文本内容（字符串）
-- 无返回值
-
-### 11. 事件监听
-
-**题目**：请创建一个函数，为按钮添加点击事件监听器。
-
-**要求**：
-
-- 函数名：`addClickEventListener`
-- 参数：按钮ID（字符串），回调函数
-- 无返回值
+- 函数名：`removeDuplicates`
+- 参数：数组
+- 返回值：无重复元素的新数组
 
 ## 五、ES6+特性
 
-### 12. 模板字符串
+### 14. 模板字符串
 
 **题目**：请使用模板字符串重写以下代码。
 
@@ -135,7 +154,7 @@ function getGreeting(name, age) {
 }
 ```
 
-### 13. 解构赋值
+### 15. 解构赋值
 
 **题目**：请使用解构赋值从对象中提取属性。
 
@@ -145,7 +164,7 @@ function getGreeting(name, age) {
 - 参数：用户对象（包含name、age、email属性）
 - 返回值：包含name和email的新对象
 
-### 14. Promise
+### 16. Promise
 
 **题目**：请创建一个返回Promise的函数，模拟异步操作。
 
@@ -155,9 +174,20 @@ function getGreeting(name, age) {
 - 参数：无
 - 返回值：一个Promise，2秒后 resolve 一个包含用户信息的对象
 
+### 17. 可选链与空值合并
+
+**题目**：请创建一个函数，安全地获取嵌套对象的属性。
+
+**要求**：
+
+- 函数名：`getNestedProperty`
+- 参数：对象，以及一个包含属性路径的数组
+- 返回值：属性值，如果路径不存在返回默认值
+- 例如：`getNestedProperty({ a: { b: { c: 1 } } }, ['a', 'b', 'c'], '默认值')` 应返回 1
+
 ## 六、面向对象编程
 
-### 15. Class类
+### 18. Class类
 
 **题目**：请创建一个 `Person` 类。
 
@@ -167,7 +197,7 @@ function getGreeting(name, age) {
 - 方法：`greet()` 方法返回问候语
 - 静态方法：`species()` 返回 "Human"
 
-### 16. 继承
+### 19. 继承
 
 **题目**：请创建一个 `Student` 类，继承自 `Person` 类。
 
@@ -178,7 +208,7 @@ function getGreeting(name, age) {
 
 ## 七、错误处理
 
-### 17. try-catch
+### 20. try-catch
 
 **题目**：请创建一个函数，处理可能的错误。
 
@@ -188,7 +218,7 @@ function getGreeting(name, age) {
 - 参数：两个数字 `a` 和 `b`
 - 返回值：除法结果，如果除数为0返回错误信息
 
-### 18. 自定义错误
+### 21. 自定义错误
 
 **题目**：请创建一个自定义错误类 `ValidationError`。
 
@@ -200,7 +230,7 @@ function getGreeting(name, age) {
 
 ## 八、综合应用题
 
-### 19. 综合应用
+### 22. 综合应用 - 数组处理
 
 **题目**：请创建一个函数，实现以下功能：
 
@@ -216,7 +246,7 @@ function getGreeting(name, age) {
 - 参数：数字数组
 - 返回值：处理后的总和
 
-### 20. 异步综合应用
+### 23. 异步综合应用
 
 **题目**：请创建一个异步函数，实现以下功能：
 
@@ -229,6 +259,100 @@ function getGreeting(name, age) {
 - 函数名：`getUserWithOrders`
 - 无参数
 - 返回值：Promise，resolve 包含用户信息和订单信息的对象
+
+### 24. 递归应用 - 阶乘
+
+**题目**：请创建一个递归函数，计算一个数的阶乘。
+
+**要求**：
+
+- 函数名：`factorial`
+- 参数：非负整数 n
+- 返回值：n 的阶乘
+- 注意：0! = 1
+
+### 25. 递归应用 - 深拷贝
+
+**题目**：请创建一个递归函数，实现对象的深拷贝。
+
+**要求**：
+
+- 函数名：`deepClone`
+- 参数：任意类型的值
+- 返回值：深拷贝后的新值
+- 注意：需要处理对象、数组、基本类型等情况
+
+### 26. 综合应用 - 表单验证
+
+**题目**：请创建一个函数，验证表单数据。
+
+**要求**：
+
+- 函数名：`validateForm`
+- 参数：表单对象（包含 username、email、password 属性）
+- 返回值：包含验证结果的对象，格式为 `{ isValid: boolean, errors: [] }`
+- 验证规则：
+  - username：非空，长度至少3个字符
+  - email：非空，格式正确
+  - password：非空，长度至少6个字符
+
+### 27. 综合应用 - 防抖函数
+
+**题目**：请创建一个防抖函数。
+
+**要求**：
+
+- 函数名：`debounce`
+- 参数：回调函数，延迟时间（毫秒）
+- 返回值：防抖处理后的函数
+- 功能：在指定时间内多次调用只执行最后一次
+
+### 28. 综合应用 - 节流函数
+
+**题目**：请创建一个节流函数。
+
+**要求**：
+
+- 函数名：`throttle`
+- 参数：回调函数，间隔时间（毫秒）
+- 返回值：节流处理后的函数
+- 功能：在指定时间内只执行一次
+
+### 29. 综合应用 - 数组扁平化
+
+**题目**：请创建一个函数，将嵌套数组扁平化为一维数组。
+
+**要求**：
+
+- 函数名：`flattenArray`
+- 参数：嵌套数组
+- 返回值：扁平化后的一维数组
+- 例如：`flattenArray([1, [2, [3, 4], 5]])` 应返回 `[1, 2, 3, 4, 5]`
+
+### 30. 综合应用 - 事件委托
+
+**题目**：请创建一个函数，实现事件委托。
+
+**要求**：
+
+- 函数名：`delegateEvent`
+- 参数：父元素选择器，子元素选择器，事件类型，回调函数
+- 功能：在父元素上监听事件，当子元素触发事件时执行回调
+
+### 31. 综合应用 - 本地存储
+
+**题目**：请创建一个函数，管理本地存储。
+
+**要求**：
+
+- 函数名：`localStorageManager`
+- 返回值：包含 set、get、remove、clear 方法的对象
+- 功能：
+  - set(key, value)：存储数据
+  - get(key, defaultValue)：获取数据，不存在则返回默认值
+  - remove(key)：删除数据
+  - clear()：清空所有数据
+- 注意：需要处理 JSON 序列化和反序列化
 
 ---
 
@@ -275,7 +399,23 @@ function isLeapYear(year) {
 }
 ```
 
-### 4. 函数声明与调用
+### 4. 字符串操作
+
+```javascript
+function reverseString(str) {
+  return str.split("").reverse().join("");
+}
+```
+
+### 5. 数字操作
+
+```javascript
+function formatNumber(num) {
+  return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+```
+
+### 6. 函数声明与调用
 
 ```javascript
 function sumArray(arr) {
@@ -283,13 +423,13 @@ function sumArray(arr) {
 }
 ```
 
-### 5. 箭头函数
+### 7. 箭头函数
 
 ```javascript
 const greet = (name) => "Hello, " + name + "!";
 ```
 
-### 6. 闭包
+### 8. 闭包
 
 ```javascript
 function createCounter() {
@@ -301,7 +441,17 @@ function createCounter() {
 }
 ```
 
-### 7. 对象操作
+### 9. 递归
+
+```javascript
+function fibonacci(n) {
+  if (n === 0) return 0;
+  if (n === 1) return 1;
+  return fibonacci(n - 1) + fibonacci(n - 2);
+}
+```
+
+### 10. 对象操作
 
 ```javascript
 function mergeObjects(obj1, obj2) {
@@ -309,7 +459,7 @@ function mergeObjects(obj1, obj2) {
 }
 ```
 
-### 8. 数组方法
+### 11. 数组方法
 
 ```javascript
 function filterEvenNumbers(arr) {
@@ -317,7 +467,7 @@ function filterEvenNumbers(arr) {
 }
 ```
 
-### 9. 数组操作
+### 12. 数组操作
 
 ```javascript
 function sortArray(arr) {
@@ -325,29 +475,15 @@ function sortArray(arr) {
 }
 ```
 
-### 10. DOM选择与修改
+### 13. 数组去重
 
 ```javascript
-function updateElementText(id, text) {
-  const element = document.getElementById(id);
-  if (element) {
-    element.textContent = text;
-  }
+function removeDuplicates(arr) {
+  return [...new Set(arr)];
 }
 ```
 
-### 11. 事件监听
-
-```javascript
-function addClickEventListener(buttonId, callback) {
-  const button = document.getElementById(buttonId);
-  if (button) {
-    button.addEventListener("click", callback);
-  }
-}
-```
-
-### 12. 模板字符串
+### 14. 模板字符串
 
 ```javascript
 function getGreeting(name, age) {
@@ -355,7 +491,7 @@ function getGreeting(name, age) {
 }
 ```
 
-### 13. 解构赋值
+### 15. 解构赋值
 
 ```javascript
 function getUserInfo(user) {
@@ -364,7 +500,7 @@ function getUserInfo(user) {
 }
 ```
 
-### 14. Promise
+### 16. Promise
 
 ```javascript
 function fetchData() {
@@ -376,7 +512,22 @@ function fetchData() {
 }
 ```
 
-### 15. Class类
+### 17. 可选链与空值合并
+
+```javascript
+function getNestedProperty(obj, path, defaultValue) {
+  let result = obj;
+  for (const key of path) {
+    result = result?.[key];
+    if (result === undefined) {
+      return defaultValue;
+    }
+  }
+  return result ?? defaultValue;
+}
+```
+
+### 18. Class类
 
 ```javascript
 class Person {
@@ -395,7 +546,7 @@ class Person {
 }
 ```
 
-### 16. 继承
+### 19. 继承
 
 ```javascript
 class Student extends Person {
@@ -410,7 +561,7 @@ class Student extends Person {
 }
 ```
 
-### 17. try-catch
+### 20. try-catch
 
 ```javascript
 function safeDivide(a, b) {
@@ -425,7 +576,7 @@ function safeDivide(a, b) {
 }
 ```
 
-### 18. 自定义错误
+### 21. 自定义错误
 
 ```javascript
 class ValidationError extends Error {
@@ -437,7 +588,7 @@ class ValidationError extends Error {
 }
 ```
 
-### 19. 综合应用
+### 22. 综合应用 - 数组处理
 
 ```javascript
 function processArray(arr) {
@@ -448,7 +599,7 @@ function processArray(arr) {
 }
 ```
 
-### 20. 异步综合应用
+### 23. 异步综合应用
 
 ```javascript
 async function getUserWithOrders() {
@@ -470,5 +621,158 @@ async function getUserWithOrders() {
   });
 
   return { user, orders };
+}
+```
+
+### 24. 递归应用 - 阶乘
+
+```javascript
+function factorial(n) {
+  if (n === 0 || n === 1) return 1;
+  return n * factorial(n - 1);
+}
+```
+
+### 25. 递归应用 - 深拷贝
+
+```javascript
+function deepClone(value) {
+  if (value === null || typeof value !== "object") {
+    return value;
+  }
+  if (Array.isArray(value)) {
+    return value.map((item) => deepClone(item));
+  }
+  if (typeof value === "object") {
+    const cloned = {};
+    for (const key in value) {
+      if (value.hasOwnProperty(key)) {
+        cloned[key] = deepClone(value[key]);
+      }
+    }
+    return cloned;
+  }
+}
+```
+
+### 26. 综合应用 - 表单验证
+
+```javascript
+function validateForm(formData) {
+  const errors = [];
+
+  if (!formData.username || formData.username.length < 3) {
+    errors.push("用户名不能为空且长度至少3个字符");
+  }
+
+  if (!formData.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+    errors.push("邮箱不能为空且格式正确");
+  }
+
+  if (!formData.password || formData.password.length < 6) {
+    errors.push("密码不能为空且长度至少6个字符");
+  }
+
+  return {
+    isValid: errors.length === 0,
+    errors,
+  };
+}
+```
+
+### 27. 综合应用 - 防抖函数
+
+```javascript
+function debounce(callback, delay) {
+  let timeoutId;
+  return function (...args) {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => {
+      callback.apply(this, args);
+    }, delay);
+  };
+}
+```
+
+### 28. 综合应用 - 节流函数
+
+```javascript
+function throttle(callback, interval) {
+  let lastCall = 0;
+  return function (...args) {
+    const now = Date.now();
+    if (now - lastCall >= interval) {
+      lastCall = now;
+      callback.apply(this, args);
+    }
+  };
+}
+```
+
+### 29. 综合应用 - 数组扁平化
+
+```javascript
+function flattenArray(arr) {
+  return arr.reduce((acc, item) => {
+    if (Array.isArray(item)) {
+      return acc.concat(flattenArray(item));
+    }
+    return acc.concat(item);
+  }, []);
+}
+```
+
+### 30. 综合应用 - 事件委托
+
+```javascript
+function delegateEvent(parentSelector, childSelector, eventType, callback) {
+  const parent = document.querySelector(parentSelector);
+  if (!parent) return;
+
+  parent.addEventListener(eventType, function (event) {
+    const target = event.target;
+    if (target.matches(childSelector)) {
+      callback.call(target, event);
+    }
+  });
+}
+```
+
+### 31. 综合应用 - 本地存储
+
+```javascript
+function localStorageManager() {
+  return {
+    set(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (error) {
+        console.error("存储数据失败:", error);
+      }
+    },
+    get(key, defaultValue = null) {
+      try {
+        const value = localStorage.getItem(key);
+        return value ? JSON.parse(value) : defaultValue;
+      } catch (error) {
+        console.error("获取数据失败:", error);
+        return defaultValue;
+      }
+    },
+    remove(key) {
+      try {
+        localStorage.removeItem(key);
+      } catch (error) {
+        console.error("删除数据失败:", error);
+      }
+    },
+    clear() {
+      try {
+        localStorage.clear();
+      } catch (error) {
+        console.error("清空数据失败:", error);
+      }
+    },
+  };
 }
 ```

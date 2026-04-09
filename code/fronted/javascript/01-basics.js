@@ -179,6 +179,7 @@ for (let element of array) {
 let result = age >= 18 ? "成年人" : "未成年";
 console.log("三元运算符结果:", result);
 
+let userInput = "";
 // 16. 短路求值
 // 作用：利用逻辑运算符的短路特性
 // 适用场景：设置默认值或条件执行

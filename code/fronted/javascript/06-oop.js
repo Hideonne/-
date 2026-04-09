@@ -270,23 +270,24 @@ class Observer {
 // 16. 装饰器模式（模拟）
 // 作用：在不修改原类的情况下，为类的方法添加额外功能
 // 适用场景：需要为现有方法添加横切关注点（如日志、性能监控等）的情况
-function withLogging(target, name, descriptor) {
-  const originalMethod = descriptor.value;
-  descriptor.value = function (...args) {
-    console.log(`调用方法 ${name} 传入参数:`, args);
-    const result = originalMethod.apply(this, args);
-    console.log(`方法 ${name} 返回结果:`, result);
+function withLogging(fn) {
+  return function (...args) {
+    console.log(`调用方法 传入参数:`, args);
+    const result = fn.apply(this, args);
+    console.log(`方法 返回结果:`, result);
     return result;
   };
-  return descriptor;
 }
 
 class DecoratedClass {
-  @withLogging
   add(a, b) {
     return a + b;
   }
 }
+
+// 手动应用装饰器
+const decoratedInstance = new DecoratedClass();
+decoratedInstance.add = withLogging(decoratedInstance.add);
 
 // 17. 原型继承
 // 作用：通过原型链实现继承
@@ -378,5 +379,8 @@ console.log(child.childMethod());
 
 console.log(makeSound(dog));
 console.log(makeSound(bird));
+
+// 装饰器示例调用
+console.log(decoratedInstance.add(2, 3));
 
 console.log("面向对象编程示例完成");
