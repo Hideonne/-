@@ -52,3 +52,4 @@ ehthumbs.db
 /target/
 /out/
 
+/code/backend/sql/data/
