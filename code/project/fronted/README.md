@@ -41,6 +41,8 @@ yarn.lock Yarn 锁文件(项目依赖锁文件)
 本项目是一个 Vue 3 + TypeScript + Vite 项目，用于快速搭建 Vue 3 项目的开发环境。
 里面所有的代码都只是示例代码
 
+切换到本项目目录再运行下面的命令 fronted
+
 使用yarn安装依赖
 
 ```bash
