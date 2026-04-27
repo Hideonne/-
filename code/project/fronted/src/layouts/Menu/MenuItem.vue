@@ -3,8 +3,7 @@
     <el-sub-menu :index="menuItem.path">
       <template #title>
         <img
-          v-if="menuItem.icon"
-          :src="isActive ? menuItem.activeIcon : menuItem.icon"
+          :src="(isActive ? menuItem.activeIcon : menuItem.icon) || IconHome"
           class="menu-icon"
           :alt="menuItem.title"
         />
@@ -27,8 +26,7 @@
     @click="handleSelect(menuItem.path)"
   >
     <img
-      v-if="menuItem.icon"
-      :src="isActive ? menuItem.activeIcon : menuItem.icon"
+      :src="(isActive ? menuItem.activeIcon : menuItem.icon) || IconMoonActive"
       class="menu-icon"
       :alt="menuItem.title"
     />
@@ -37,6 +35,7 @@
 </template>
 
 <script setup lang="ts">
+import { IconHome, IconMoonActive } from '@/assets/layout/menu'
 import { computed } from 'vue'
 
 const props = defineProps<{
