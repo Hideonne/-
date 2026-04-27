@@ -6,7 +6,7 @@
 
 - **前端**：Vue 3 + Element Plus + Vite 6 + Pinia
 - **后端**：Spring Boot 3.5 + JDK 21 + MyBatis-Plus + Sa-Token
-- **数据库**：PostgreSQL 16 (Docker)
+- **数据库**：PostgreSQL 17 (Docker)
 
 ## 快速启动
 

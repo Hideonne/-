@@ -6,7 +6,7 @@
 
 services:
   postgres:
-    image: postgres:16
+    image: postgres:17
     container_name: ${POSTGRES_CONTAINER_NAME:-meeting_room_postgres}
     restart: unless-stopped
     profiles:
