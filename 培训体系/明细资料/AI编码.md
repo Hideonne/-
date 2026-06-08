@@ -19,13 +19,13 @@
 
 Claude Code、Cursor、Trae CN、OpenCode
 
-**支持模型**：glm-5 / glm-4.7 / kimi-k2.5 / minmax-2.5 / minmax-2.7 / qwen3.5-plus / composer2.0
+**支持模型**：glm-5.1 /deepseek-v4-pro/deepseek-v4-flash/ kimi-k2.6 / minmax-3 / qwen3.7-max / composer2.5
 
 ### 💡 各工具特点
 
 #### Claude Code
 
-- **常用模型**：glm-4.7
+- **常用模型**：glm-5.1/deepseek-v4-pro/deepseek-v4-flash
 - **使用方式**：CLI 或 VSCode/IDEA 插件，混着用
 - **特点**：工具调度和上下文智能程度最高
 - **适用场景**：复杂的模块方案设计、技术调研等相对复杂的任务首选
@@ -37,24 +37,24 @@ Claude Code、Cursor、Trae CN、OpenCode
 
 #### Cursor
 
-- **默认模型**：composer2.0
+- **默认模型**：composer2.5
 - **特点**：速度很快，多工作目录文件读取能力很强
 - **适用场景**：体力编码大量用这个
 
 #### OpenCode
 
 - **特点**：开源免费，兼容多个模型
-- **适用场景**：可以作为claude code的平替
+- **适用场景**：可以作为claude code的平替，学生党建议拿这个开箱，deepseek-v4-flash 有免费额度
 
 #### Trae CN
 
-- **支持模型**：doubao-seed-2.0-code / glm-5 / glm-4.7 / kimi-k2.5 / minmax-2.5 / qwen3.5-plus
+- **支持模型**：doubao-seed-2.0-code / glm-5.1 / kimi-k2.6 / minmax-2.7 / qwen3.7-max
 - **特点**：免费，啥模型都能用，能力也还行
 - **适用场景**：免费用还是香的，可以备用
 
 > 这里怎么用，我就不分享了，大家自己按需下载对应的编码工具就好，其他的Qoder/通义灵码，我这边体验不多，这里不详细扩展了。
 
-> 关于国外的御三家 claude、gpt、gemini 无疑是当前时间节点的编程能力最强的模型，但因为需要科学上网，使用起来不那么方便，这里就不展开了。国内的模型，glm-5可以作为编程主力模型。
+> 关于国外的御三家 claude、gpt、gemini 无疑是当前时间节点的编程能力最强的模型，但因为需要科学上网，使用起来不那么方便，这里就不展开了。国内的模型，glm/deepseek可以作为编程主力模型。
 
 ---
 
